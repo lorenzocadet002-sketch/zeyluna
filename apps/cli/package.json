@@ -4,7 +4,7 @@
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
-  "description": "Delegate work to your Zeyluna agents from a terminal or a script.",
+  "description": "Delegate work to your Zeyluna AI agents from a terminal or a script.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/lorenzocadet002-sketch/zeyluna.git",
