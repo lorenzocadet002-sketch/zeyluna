@@ -159,5 +159,5 @@ From a checkout of the repository, run:
 ```sh
 pnpm install
 pnpm --filter @rakazo/cli build
-alias rakazo="node $PWD/apps/cli/dist/rakazo.js"
+alias zeyluna="node $PWD/apps/cli/dist/rakazo.js"
 ```
