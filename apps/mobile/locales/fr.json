@@ -1,0 +1,11 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Zeyluna utilise l’appareil photo afin que vous puissiez joindre des photographies à un message adressé à un agent.",
+    "NSPhotoLibraryUsageDescription": "Zeyluna accède à votre photothèque afin que vous puissiez joindre des images à un message adressé à un agent.",
+    "NSPhotoLibraryAddUsageDescription": "Zeyluna enregistre dans votre photothèque les photographies et vidéos que vous téléchargez depuis les Artefacts.",
+    "NSLocalNetworkUsageDescription": "Zeyluna se connecte à un serveur Zeyluna auto-hébergé sur votre réseau local.",
+    "NSMicrophoneUsageDescription": "Zeyluna utilise le microphone pour les appels vocaux avec vos agents.",
+    "NSSpeechRecognitionUsageDescription": "Zeyluna transcrit votre voix en messages pendant les appels vocaux.",
+    "NSFaceIDUsageDescription": "Autorisez Zeyluna à utiliser Face ID pour confirmer votre identité."
+  }
+}

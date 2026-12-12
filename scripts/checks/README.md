@@ -1,0 +1,51 @@
+# Repo checks
+
+Fast, offline checks of repo conventions. Run them with `pnpm checks`; CI runs every `*.test.mjs` here in the lint job, so keep each one to plain Node with no build step and well under a second.
+
+## Ratchets
+
+A ratchet lets a rule land before the old code is clean. Each rule freezes today's count of violations per file in a baseline. A file above its count fails, and a file missing from the baseline is allowed none, so new code obeys the rule at once.
+
+### Add a rule
+
+Add two files under `ratchets/`, in the topic folder that fits (`ui`, `tests`, `state`, `async`) or at its top level. Nothing else needs editing: rules are discovered from the directory and its topic folders, and the file name is the rule name.
+
+`<rule-name>.mjs` exports:
+
+- `message`: what to do instead, written for whoever just tripped the rule. Name the fix, not only the ban.
+- `include`, and optionally `exclude`: globs over repo-relative paths (`**`, `*`, `?`, `{a,b}`).
+- `pattern`, a RegExp counted per file, or `count(text, path)` for what a regex cannot express. `count` returns its hits as a list of `{ line, text }`, so a failure can point at each one.
+
+`<rule-name>.baseline.json`, next to it, is written by:
+
+```
+node scripts/checks/ratchets.mjs --freeze <rule-name>
+```
+
+Read a sample of the frozen hits before committing, and tighten the pattern until they are all real. A rule with no violations needs no baseline.
+
+### Clean up
+
+A fix must also tighten that rule's baseline, or the freed allowance would let a new violation back in. The check fails on any entry above the current count and names the command:
+
+```
+node scripts/checks/ratchets.mjs --tighten <rule-name>
+```
+
+It lowers that rule's counts to the current ones and drops files that are gone or clean. It never raises a count or adds a file. Name the rule you worked on, so the PR leaves other baselines alone; without a name it tightens every rule.
+
+### Raising a baseline
+
+Raising a count or adding a file is a hand edit that review will see. It is fine when the violations only moved: a file was renamed or split, so the total does not grow. Otherwise fix the code, or fix the rule if the hit is a false positive.
+
+## Unreferenced exports
+
+`no-unreferenced-exports.test.mjs` fails when an export in `apps/*` or `packages/*` is named in no other tracked file: delete the code, or drop `export` when only its own file uses it. Its baseline lists today's leftovers as `path:name`; the check also fails on a line that is already fixed, so run `node scripts/checks/no-unreferenced-exports.mjs --tighten` after a cleanup to drop it. Tightening never adds lines; adding one is a hand edit that review will see.
+
+## Compatibility shims
+
+Code kept only so the previous release keeps working during a deploy carries `compat-shim(after vX.Y.Z)` in a comment, naming the latest release in `CHANGELOG.md` when it was added. The shim ships in the next release; once a second one follows, nothing running needs it, and `compat-shims.test.mjs` fails until it is removed. That failure usually lands on the release pull request, which removes the shims it names.
+
+## Pull request metadata
+
+`pr-metadata.mjs` holds a pull request's title, description sections, public-text hygiene and file scope (CHANGELOG only in release PRs, translation catalogs only in translation PRs). The `PR metadata` workflow runs it on every pull request a person opens; its pure functions are tested in `pr-metadata.test.mjs` like the other checks.

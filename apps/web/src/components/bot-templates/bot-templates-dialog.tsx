@@ -1,0 +1,415 @@
+import { Trans, useLingui } from "@lingui/react/macro";
+import { ChatMarkdown, LinkFaviconsContext, RemoteImagesContext } from "@rakazo/chat-ui/web";
+import type {
+  Bot,
+  BotTemplate,
+  BotTemplateListing,
+  ConnectionCatalogItem,
+} from "@rakazo/contracts";
+import { isBotTemplateChanged } from "@rakazo/contracts";
+import {
+  botTemplateApps,
+  botTemplateInstructionsText,
+  botTemplateSkillText,
+  formatCron,
+} from "@rakazo/core";
+import { cronLabels } from "@rakazo/i18n/cron";
+import { Button, SectionHeading, Spinner } from "@rakazo/ui-web";
+import { useQuery } from "@tanstack/react-query";
+import type { LucideIcon } from "lucide-react";
+import {
+  ArrowLeft,
+  Bot as BotIcon,
+  Check,
+  ChevronDown,
+  Clock,
+  GitPullRequest,
+  Inbox,
+  LayoutTemplate,
+  ScrollText,
+  Sun,
+  Telescope,
+} from "lucide-react";
+import { useId, useState } from "react";
+import { useSave, useSpaceQueries } from "../../lib/query/query";
+import { errorDetails } from "../../lib/query/user-error";
+import { ErrorNotice } from "../ErrorNotice";
+import { PluginLogo, ROW_HOVER } from "../integrations/plugin-marketplace";
+import { OverlayDialog } from "../OverlayDialog";
+import { useBotTemplateCopy } from "./bot-template-copy";
+
+const ICONS: Record<string, LucideIcon> = {
+  "morning-briefing": Sun,
+  "inbox-triage": Inbox,
+  "pr-reviewer": GitPullRequest,
+  "topic-watch": Telescope,
+};
+
+function TemplateIcon({ id, large = false }: { id: string; large?: boolean }) {
+  const Icon = ICONS[id] ?? LayoutTemplate;
+  return (
+    <span
+      aria-hidden
+      className={`grid shrink-0 place-items-center border border-border/60 bg-muted text-foreground ${
+        large ? "h-14 w-14 rounded-2xl" : "h-10 w-10 rounded-xl"
+      }`}
+    >
+      <Icon size={large ? 24 : 18} />
+    </span>
+  );
+}
+
+/** Template text can come from anyone on this server, so it loads no remote images or site icons. */
+function TemplateMarkdown({ text }: { text: string }) {
+  return (
+    <LinkFaviconsContext.Provider value={null}>
+      <RemoteImagesContext.Provider value={false}>
+        <ChatMarkdown>{text}</ChatMarkdown>
+      </RemoteImagesContext.Provider>
+    </LinkFaviconsContext.Provider>
+  );
+}
+
+function Sample({ text }: { text: string }) {
+  return (
+    <div className="rounded-xl border border-border/60 bg-background px-4 py-3 text-body">
+      <TemplateMarkdown text={text} />
+    </div>
+  );
+}
+
+/** Ready-made bots. Creating one opens it; its routines stay paused until the user turns them on. */
+export function BotTemplatesDialog({
+  onClose,
+  onOpenBot,
+}: {
+  onClose: () => void;
+  onOpenBot: (bot: Bot) => void;
+}) {
+  const { t } = useLingui();
+  const queries = useSpaceQueries();
+  const copy = useBotTemplateCopy();
+  const cardId = useId();
+  // Read afresh each time it opens: a template's bot may have been made or deleted since.
+  const templates = useQuery({ ...queries.bots.templates.queryOptions(), staleTime: 0 });
+  const [openId, setOpenId] = useState<string | null>(null);
+  const open = templates.data?.find((template) => template.id === openId);
+
+  function content() {
+    if (templates.error)
+      return (
+        <ErrorNotice error={errorDetails(templates.error, t`Could not load templates`)}>
+          <Button variant="outline" size="sm" onClick={() => void templates.refetch()}>
+            <Trans>Retry</Trans>
+          </Button>
+        </ErrorNotice>
+      );
+    if (!templates.data)
+      return (
+        <div className="grid place-items-center py-10">
+          <Spinner className="size-5 text-muted-foreground" aria-label={t`Loading…`} />
+        </div>
+      );
+    if (open)
+      return (
+        <TemplateDetail
+          template={open}
+          onBack={() => setOpenId(null)}
+          onOpenBot={onOpenBot}
+          onChanged={() => void templates.refetch()}
+        />
+      );
+    const builtIn = templates.data.filter((template) => !template.community);
+    const shared = templates.data.filter((template) => template.community);
+    const grid = (list: BotTemplateListing[], group: string) => (
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {list.map((template, index) => {
+          const { name, summary, sample } = copy(template);
+          const titleId = `${cardId}-${group}-${index}-title`;
+          const summaryId = `${cardId}-${group}-${index}-summary`;
+          return (
+            <button
+              key={template.id}
+              type="button"
+              data-testid="bot-template-card"
+              aria-labelledby={titleId}
+              aria-describedby={summaryId}
+              onClick={() => setOpenId(template.id)}
+              className={`flex min-w-0 flex-col gap-3 rounded-2xl border border-border/70 p-4 text-start focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 ${ROW_HOVER}`}
+            >
+              <span className="flex min-w-0 items-center gap-3">
+                <TemplateIcon id={template.id} />
+                <span className="min-w-0 flex-1">
+                  <span
+                    id={titleId}
+                    className="block truncate text-body-lg font-medium text-foreground"
+                  >
+                    {name}
+                  </span>
+                  <span
+                    id={summaryId}
+                    className="block truncate text-body-sm text-muted-foreground"
+                  >
+                    {summary}
+                  </span>
+                </span>
+              </span>
+              {/* A glimpse of the example; the template's page shows all of it. */}
+              {sample ? (
+                <span className="block h-40 overflow-hidden rounded-xl border border-border/60 bg-background px-3.5 py-2.5 text-body-sm mask-b-from-60%">
+                  <TemplateMarkdown text={sample} />
+                </span>
+              ) : null}
+            </button>
+          );
+        })}
+      </div>
+    );
+    if (!shared.length) return grid(builtIn, "built-in");
+    return (
+      <div className="space-y-7">
+        {grid(builtIn, "built-in")}
+        <section className="space-y-2" data-testid="community-bot-templates">
+          <SectionHeading className="px-1">
+            <Trans>Shared on this server</Trans>
+          </SectionHeading>
+          {grid(shared, "shared")}
+        </section>
+      </div>
+    );
+  }
+
+  return (
+    <OverlayDialog
+      onClose={onClose}
+      size="lg"
+      testId="bot-templates-dialog"
+      title={<Trans>Bot templates</Trans>}
+      closeLabel={t`Close bot templates`}
+      bodyClassName="pt-5 pb-8"
+    >
+      {content()}
+    </OverlayDialog>
+  );
+}
+
+function TemplateDetail({
+  template,
+  onBack,
+  onOpenBot,
+  onChanged,
+}: {
+  template: BotTemplateListing;
+  onBack: () => void;
+  onOpenBot: (bot: Bot) => void;
+  onChanged: () => void;
+}) {
+  const { t } = useLingui();
+  const queries = useSpaceQueries();
+  const { name, summary, sample } = useBotTemplateCopy()(template);
+  const open = useSave({
+    save: async (input: { create: true } | { botId: string }, rpc) =>
+      "botId" in input
+        ? rpc.bots.get({ botId: input.botId })
+        : (
+            await rpc.bots.createFromTemplate({
+              templateId: template.id,
+              version: template.version,
+              name,
+            })
+          ).bot,
+    stale: (input) => ("botId" in input ? [] : [queries.bots.list.key()]),
+    closesScreen: true,
+    onSaved: (bot) => onOpenBot(bot),
+    onFailed: (error, input) => {
+      if (!("botId" in input) && isBotTemplateChanged(error)) onChanged();
+    },
+  });
+  const pending = open.pending;
+  const creating = !(open.input && "botId" in open.input);
+  const error = open.error
+    ? errorDetails(
+        creating && isBotTemplateChanged(open.error)
+          ? t`This template was just updated. Check it again.`
+          : open.error,
+        creating ? t`Could not create the bot` : t`Could not open the bot`,
+      )
+    : null;
+  return (
+    <div data-testid="bot-template-detail" className="space-y-7">
+      <div className="flex items-start gap-4">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          className="mt-3.5 -ms-2 text-muted-foreground"
+          aria-label={t`Back`}
+          disabled={pending}
+          onClick={onBack}
+        >
+          <ArrowLeft className="rtl:rotate-180" />
+        </Button>
+        <TemplateIcon id={template.id} large />
+        <div className="min-w-0 flex-1 pt-1">
+          <SectionHeading as="h2" variant="heading" className="truncate">
+            {name}
+          </SectionHeading>
+          <p className="truncate text-body text-muted-foreground">{summary}</p>
+          {template.community ? (
+            <p className="truncate text-body-sm text-muted-foreground">
+              <Trans>Shared on this server</Trans>
+            </p>
+          ) : null}
+        </div>
+        <div className="shrink-0 pt-2">
+          {template.botId ? (
+            <Button
+              variant="secondary"
+              disabled={pending}
+              onClick={() => open.run({ botId: template.botId! })}
+            >
+              <Trans>Open</Trans>
+            </Button>
+          ) : (
+            <Button
+              size="lg"
+              className="px-5"
+              disabled={pending}
+              onClick={() => open.run({ create: true })}
+            >
+              {pending ? <Trans>Creating…</Trans> : <Trans>Create bot</Trans>}
+            </Button>
+          )}
+        </div>
+      </div>
+
+      {error ? <ErrorNotice error={error} /> : null}
+
+      {sample ? <Sample text={sample} /> : null}
+
+      <TemplateContents name={name} template={template} />
+    </div>
+  );
+}
+
+/** Everything a template adds, and the apps it asks for: what someone sees before creating it. */
+export function TemplateContents({
+  name,
+  template,
+  plainText = false,
+}: {
+  name: string;
+  template: Pick<BotTemplate, "description" | "instructions" | "skills" | "routines" | "apps">;
+  /** Verbatim, for admin review, so markup cannot hide part of the text. */
+  plainText?: boolean;
+}) {
+  const { t, i18n } = useLingui();
+  const queries = useSpaceQueries();
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const catalog = useQuery({
+    ...queries.connections.catalog.queryOptions({ input: {} }),
+    enabled: template.apps.length > 0,
+  });
+  const apps = botTemplateApps(template, catalog.data ?? []);
+  const schedule = (crons: string[]) =>
+    crons.map((cron) => formatCron(cron, cronLabels(i18n.locale))).join(", ");
+
+  const rows: { key: string; icon: LucideIcon; title: string; detail: string; body?: string }[] = [
+    {
+      key: "bot",
+      icon: BotIcon,
+      title: name,
+      detail: t`Instructions`,
+      body: botTemplateInstructionsText(template),
+    },
+    ...template.skills.map((skill) => ({
+      key: `skill:${skill.name}`,
+      icon: ScrollText,
+      title: skill.name,
+      detail: t`Skill`,
+      body: botTemplateSkillText(skill),
+    })),
+    ...template.routines.map((routine, index) => ({
+      key: `routine:${index}`,
+      icon: Clock,
+      title: routine.name,
+      detail: t`${schedule(routine.crons)}, paused until you turn it on`,
+      body: routine.prompt,
+    })),
+  ];
+
+  return (
+    <>
+      <section className="space-y-2">
+        <SectionHeading className="px-1">
+          <Trans>Adds</Trans>
+        </SectionHeading>
+        <ul className="divide-y divide-border/60 rounded-xl border border-border/70">
+          {rows.map((row) => {
+            const Icon = row.icon;
+            const isOpen = expanded === row.key;
+            return (
+              <li key={row.key}>
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setExpanded(isOpen ? null : row.key)}
+                  className="flex w-full items-center gap-3 px-4 py-3 text-start focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/50"
+                >
+                  <Icon size={16} className="shrink-0 text-muted-foreground" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-body-lg font-medium">{row.title}</span>
+                    <span className="block truncate text-body-sm text-muted-foreground">
+                      {row.detail}
+                    </span>
+                  </span>
+                  <ChevronDown
+                    size={16}
+                    className={`shrink-0 text-muted-foreground transition-transform ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+                {isOpen && row.body ? (
+                  <div className="mx-4 mb-3 rounded-lg bg-background px-3.5 py-2.5 text-body-sm">
+                    {plainText ? (
+                      <p className="whitespace-pre-wrap break-words" dir="auto">
+                        {row.body}
+                      </p>
+                    ) : (
+                      <TemplateMarkdown text={row.body} />
+                    )}
+                  </div>
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {apps.length ? <AppsSection apps={apps} /> : null}
+    </>
+  );
+}
+
+function AppsSection({ apps }: { apps: ConnectionCatalogItem[] }) {
+  const { t } = useLingui();
+  return (
+    <section className="space-y-2">
+      <SectionHeading className="px-1">
+        <Trans>Works with</Trans>
+      </SectionHeading>
+      <ul className="divide-y divide-border/60 rounded-xl border border-border/70">
+        {apps.map((app) => (
+          <li key={app.slug} className="flex items-center gap-3 px-4 py-3">
+            <PluginLogo name={app.name} logo={app.logo} />
+            <span className="min-w-0 flex-1 truncate text-body-lg font-medium">{app.name}</span>
+            {app.connected ? (
+              <Check role="img" aria-label={t`Connected`} className="size-4 text-success" />
+            ) : null}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

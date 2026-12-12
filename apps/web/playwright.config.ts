@@ -1,0 +1,93 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { defineConfig, devices } from "@playwright/test";
+import { isRealSandboxProvider } from "./e2e/helpers/helpers";
+
+const webPort = Number(process.env.WEB_PORT ?? 5173);
+const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? `http://127.0.0.1:${webPort}`;
+const realSandbox = isRealSandboxProvider();
+const boatSandbox = process.env.SANDBOX_PROVIDER === "boat";
+// Pull-request CI runs a focused smoke suite of core user journeys to keep PR feedback around
+// two minutes; all remaining feature, visual, and edge-case specs (plus any test tagged @nightly)
+// run every night in nightly-verification.yml.
+const skipNightly = Boolean(process.env.E2E_SKIP_NIGHTLY);
+// Nightly pulls these long specs into their own jobs so they do not share a shard and set the floor.
+const skipHeavy = process.env.E2E_SKIP_HEAVY === "1";
+const heavySpecs = ["page-browser", "pages"];
+const prSmokeSpecs = [
+  "golden.spec.ts",
+  "account/first-account-setup.spec.ts",
+  "approvals/consequential-approval.spec.ts",
+  "bots/bot-crud.spec.ts",
+  "bots/routine-execution.spec.ts",
+  "calls/call-controls.spec.ts",
+  "chat/artifact-preview.spec.ts",
+  "chat/composer-slash.spec.ts",
+  "chat/group-chats.spec.ts",
+  "chat/peer-messages.spec.ts",
+  "chat/stop-by-message.spec.ts",
+  "computers/computer-boot-leave.spec.ts",
+  "pages/page-web-app.spec.ts",
+  "settings/integration-setup.spec.ts",
+  "shell/space-switch.spec.ts",
+  "spaces/spaces.spec.ts",
+];
+// GitHub Actions shards the suite; each shard writes a blob that the merge job turns into one report.
+const blobOptions = process.env.E2E_SHARD_NAME
+  ? { outputDir: "../../blob-report", fileName: `report-${process.env.E2E_SHARD_NAME}.zip` }
+  : { outputDir: "../../blob-report" };
+const reporters = [
+  ...(process.env.CI ? ([["github"]] as const) : []),
+  ["list"] as const,
+  process.env.GITHUB_ACTIONS
+    ? (["blob", blobOptions] as const)
+    : (["html", { open: "never", outputFolder: "../../playwright-report" }] as const),
+];
+
+const ignoredSpecs = skipHeavy ? heavySpecs.map((name) => `**/${name}.spec.ts`) : [];
+
+if (skipNightly) {
+  const missing = prSmokeSpecs.filter(
+    (spec) => !existsSync(path.join(import.meta.dirname, "e2e", spec)),
+  );
+  if (missing.length) {
+    throw new Error(`Missing prSmokeSpecs entries in apps/web/e2e: ${missing.join(", ")}`);
+  }
+}
+
+export default defineConfig({
+  testDir: "./e2e",
+  testMatch: skipNightly ? prSmokeSpecs : undefined,
+  testIgnore: ignoredSpecs.length ? ignoredSpecs : undefined,
+  grepInvert: skipNightly ? /@nightly/ : undefined,
+  forbidOnly: Boolean(process.env.CI),
+  // Specs that must stay ordered opt into test.describe.configure({ mode: "serial" }).
+  // CI keeps two workers per shard: GitHub's 4-vCPU runners starve at four concurrent Chromiums,
+  // and wall clock drops more from extra shards (separate machines) than from packing one box.
+  // Heavy page-browser runs alone with one worker so its second Chromium is not fighting a peer.
+  fullyParallel: !realSandbox,
+  workers: realSandbox
+    ? 1
+    : process.env.E2E_WORKERS
+      ? Number(process.env.E2E_WORKERS)
+      : process.env.CI
+        ? 2
+        : undefined,
+  timeout: boatSandbox ? 600_000 : realSandbox ? 300_000 : 120_000,
+  expect: { timeout: boatSandbox ? 300_000 : realSandbox ? 90_000 : 20_000 },
+  reporter: reporters,
+  use: {
+    baseURL,
+    trace: "retain-on-failure",
+    screenshot: "only-on-failure",
+    // Video encodes every test on CI; screenshots and the failure trace are enough to debug.
+    video: process.env.CI ? "off" : "retain-on-failure",
+  },
+  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  webServer: {
+    command: "pnpm dev",
+    url: baseURL,
+    reuseExistingServer: !process.env.CI,
+    timeout: 120_000,
+  },
+});

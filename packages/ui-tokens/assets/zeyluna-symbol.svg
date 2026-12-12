@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Zeyluna">
+  <title>Zeyluna</title>
+  <!-- Z ruban : Z géométrique dont le trait inférieur se termine en croissant de lune.
+       Petite étoile bleue à quatre branches dans le coin supérieur droit.
+       Aucun point à l'extrémité du croissant. Logo original validé par Lorenzo le 2026-12-12. -->
+  <path fill="#14161A" d="M24 26 H66 V36 L39 66 C55 70 71 64 77 50 C78.5 47 79.3 44.5 79.5 42 C84 54 81 69 71 78 C57 90 34 86 17 77 L50 37 H24 Z"/>
+  <path fill="#2E6BFF" d="M82 9 C83 15.5 84.5 17.5 91 19 C84.5 20.5 83 22.5 82 29 C81 22.5 79.5 20.5 73 19 C79.5 17.5 81 15.5 82 9 Z"/>
+</svg>

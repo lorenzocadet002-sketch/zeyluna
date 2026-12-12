@@ -1,0 +1,442 @@
+import { Trans, useLingui } from "@lingui/react/macro";
+import { isUnlistedCompatibleModel, modelMark } from "@rakazo/core";
+import {
+  Button,
+  Disclosure,
+  Input,
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "@rakazo/ui-web";
+import { SparklesIcon } from "lucide-react";
+import { useState } from "react";
+import { FoundModelPicker } from "../../components/models/FoundModelPicker";
+import { ModelHeadersEditor } from "../../components/models/ModelHeadersEditor";
+import { ModelMarkIcon } from "../../components/models/ModelMarkIcon";
+import { SubscriptionSignInSteps } from "../../components/models/SubscriptionSignInSteps";
+import { CompatibleKeyField } from "../model-settings/compatible-key-field";
+import { QwenModelStudioFields } from "../model-settings/compatible-model-fields";
+import type { OnboardingModel } from "./use-onboarding-model";
+
+const CUSTOM_MODEL_OPTION = "__rakazo_custom_model__";
+
+export function ModelStep({ model, fieldId }: { model: OnboardingModel; fieldId: string }) {
+  const { t } = useLingui();
+  const [showMoreProviders, setShowMoreProviders] = useState(false);
+  const {
+    acceptsKey,
+    accountId,
+    apiKey,
+    cancelOAuthAttempt,
+    canSaveModel,
+    compatibleKeyRequired,
+    chooseProvider,
+    credits,
+    endpointPreset,
+    error,
+    fundWithCredits,
+    gatewayId,
+    projectId,
+    region,
+    isOpenAiCompatible,
+    modelId,
+    modelItems,
+    modelsForProvider,
+    needsGateway,
+    needsProject,
+    needsRouting,
+    provider,
+    providerItems,
+    providerOptions,
+    providerValue,
+    saveModel,
+    selected,
+    setAccountId,
+    setGatewayId,
+    setProjectId,
+    setRegion,
+    setModelId,
+    setThinkingLevel,
+    subscriptionSignIn,
+    updateApiKey,
+  } = model;
+
+  const selectedInRest = Boolean(
+    providerValue && providerOptions.rest.some((option) => option.value === providerValue),
+  );
+  const moreOpen = showMoreProviders || selectedInRest;
+
+  return (
+    <div>
+      <h1 className="text-display font-medium text-foreground">
+        <Trans>Connect a model</Trans>
+      </h1>
+      <div className="mt-8 block text-body font-medium text-foreground">
+        {providerOptions.main.length > 0 ? (
+          <div className="grid grid-cols-2 gap-2.5">
+            {providerOptions.main.map((option) => {
+              const active = providerValue === option.value;
+              const isCredits = option.value === "__rakazo_credits__";
+              const baseProvider = option.value.split(":")[0] ?? option.value;
+              const mark = isCredits ? undefined : modelMark({ provider: baseProvider });
+              return (
+                <button
+                  key={option.value}
+                  type="button"
+                  onClick={() => chooseProvider(option.value)}
+                  className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-3 text-left text-body font-medium transition-colors ${
+                    active
+                      ? "border-foreground bg-foreground text-background"
+                      : "border-border bg-transparent text-foreground hover:bg-muted/60"
+                  }`}
+                >
+                  {isCredits ? (
+                    <SparklesIcon aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  ) : (
+                    <ModelMarkIcon mark={mark} className="h-4 w-4 shrink-0" />
+                  )}
+                  <span className="truncate">{option.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
+        {providerOptions.rest.length > 0 ? (
+          moreOpen ? (
+            <div className="mt-5">
+              <span>
+                <Trans>More providers</Trans>
+              </span>
+              <Select
+                value={providerValue}
+                onValueChange={(value) => {
+                  if (typeof value !== "string" || !value) return;
+                  chooseProvider(value);
+                }}
+                items={providerItems}
+              >
+                <SelectTrigger aria-label={t`Provider`} className="mt-2 w-full">
+                  <SelectValue placeholder={t`Choose a provider`} />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    {providerOptions.main.map((option) => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                  {providerOptions.main.length && providerOptions.rest.length ? (
+                    <SelectSeparator />
+                  ) : null}
+                  <SelectGroup>
+                    {providerOptions.rest.map((option) => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setShowMoreProviders(true)}
+              className="mt-4 text-body font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <Trans>More providers</Trans>
+            </button>
+          )
+        ) : null}
+      </div>
+      {provider ? (
+        <>
+          {isOpenAiCompatible && endpointPreset?.parameterized === "qwen-model-studio" ? (
+            <div className="mt-4">
+              <QwenModelStudioFields
+                baseUrl={model.baseUrl}
+                onChangeBaseUrl={model.updateBaseUrl}
+              />
+            </div>
+          ) : isOpenAiCompatible && (!endpointPreset || endpointPreset.editableBaseUrl) ? (
+            <CompatibleServerUrl model={model} fieldId={fieldId} />
+          ) : null}
+          {subscriptionSignIn ? <SubscriptionSignIn model={model} /> : null}
+          {needsRouting && acceptsKey ? (
+            <div className="mt-4 grid gap-4">
+              <label
+                htmlFor={`${fieldId}-account-id`}
+                className="block text-body font-medium text-foreground"
+              >
+                {needsProject ? <Trans>Project ID</Trans> : <Trans>Account ID</Trans>}
+                <Input
+                  id={`${fieldId}-account-id`}
+                  value={needsProject ? projectId : accountId}
+                  onChange={(event) =>
+                    (needsProject ? setProjectId : setAccountId)(event.target.value)
+                  }
+                  autoComplete="off"
+                  spellCheck={false}
+                  className="mt-2"
+                />
+              </label>
+              {needsGateway || needsProject ? (
+                <label
+                  htmlFor={`${fieldId}-gateway-id`}
+                  className="block text-body font-medium text-foreground"
+                >
+                  {needsProject ? <Trans>Region</Trans> : <Trans>Gateway ID</Trans>}
+                  <Input
+                    id={`${fieldId}-gateway-id`}
+                    value={needsProject ? region : gatewayId}
+                    onChange={(event) =>
+                      (needsProject ? setRegion : setGatewayId)(event.target.value)
+                    }
+                    autoComplete="off"
+                    spellCheck={false}
+                    className="mt-2"
+                  />
+                </label>
+              ) : null}
+            </div>
+          ) : null}
+          {acceptsKey ? (
+            isOpenAiCompatible ? (
+              <CompatibleKeyField
+                className="mt-4 block text-body text-muted-foreground"
+                keyRequired={compatibleKeyRequired}
+              >
+                <Input
+                  aria-label={t`API key`}
+                  value={apiKey}
+                  onChange={(e) => updateApiKey(e.target.value)}
+                  required={compatibleKeyRequired}
+                  placeholder={compatibleKeyRequired ? undefined : t`Optional`}
+                  type="password"
+                  autoComplete="new-password"
+                  className="mt-2"
+                />
+              </CompatibleKeyField>
+            ) : (
+              <label
+                htmlFor={`${fieldId}-api-key`}
+                className="mt-4 block text-body font-medium text-foreground"
+              >
+                {subscriptionSignIn ? <Trans>Or paste an API key</Trans> : <Trans>API key</Trans>}
+                <Input
+                  id={`${fieldId}-api-key`}
+                  value={apiKey}
+                  onChange={(e) => updateApiKey(e.target.value)}
+                  placeholder="sk-…"
+                  type="password"
+                  autoComplete="new-password"
+                  className="mt-2"
+                />
+              </label>
+            )
+          ) : null}
+          {isOpenAiCompatible ? <CompatibleModelSelection model={model} /> : null}
+          {!isOpenAiCompatible && acceptsKey && modelItems.length ? (
+            <div className="mt-6 block text-body text-foreground">
+              <span className="font-medium">
+                <Trans>Model</Trans>
+              </span>
+              <Select
+                value={selected?.id ?? modelId}
+                onValueChange={(value) => {
+                  if (typeof value !== "string" || !value) return;
+                  if (value === modelId) return;
+                  cancelOAuthAttempt("replaced");
+                  setModelId(value);
+                  setThinkingLevel(null);
+                }}
+                items={modelItems}
+              >
+                <SelectTrigger aria-label={t`Model`} className="mt-2 w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    {modelsForProvider.map((entry) => (
+                      <SelectItem key={`${entry.provider}:${entry.id}`} value={entry.id}>
+                        {entry.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </div>
+          ) : null}
+        </>
+      ) : null}
+      {error ? <p className="mt-3 text-body text-destructive">{error}</p> : null}
+      <Button
+        className="mt-6"
+        disabled={!credits && !canSaveModel}
+        onClick={() => void (credits ? fundWithCredits() : saveModel())}
+      >
+        <Trans>Continue</Trans>
+      </Button>
+    </div>
+  );
+}
+
+function CompatibleServerUrl({ model, fieldId }: { model: OnboardingModel; fieldId: string }) {
+  const { t } = useLingui();
+  return (
+    <label
+      htmlFor={`${fieldId}-base-url`}
+      className="mt-4 block text-body font-medium text-foreground"
+    >
+      <Trans>Server URL</Trans>
+      <Input
+        id={`${fieldId}-base-url`}
+        value={model.baseUrl}
+        onChange={(e) => model.updateBaseUrl(e.target.value)}
+        aria-label={t`OpenAI-compatible server URL`}
+        placeholder="http://127.0.0.1:8000/v1"
+        autoComplete="off"
+        className="mt-2"
+      />
+    </label>
+  );
+}
+
+function CompatibleModelSelection({ model }: { model: OnboardingModel }) {
+  const { t } = useLingui();
+  const {
+    endpointPreset,
+    headerRows,
+    manualModelId,
+    modelId,
+    discoverModels,
+    probeError,
+    probeModels,
+    probing,
+    resetOpenAiCompatibleProbe,
+    setHeaderRows,
+    setManualModelId,
+    setModelId,
+  } = model;
+
+  return (
+    <div className="mt-4 block text-body text-foreground">
+      <div className="mt-4 block">
+        <span className="font-medium">
+          <Trans>Model</Trans>
+        </span>
+        {probeModels.length && !manualModelId ? (
+          <FoundModelPicker
+            models={probeModels}
+            value={modelId}
+            onChange={(next) => {
+              setManualModelId(next === CUSTOM_MODEL_OPTION);
+              setModelId(next === CUSTOM_MODEL_OPTION ? "" : next);
+            }}
+            otherValue={CUSTOM_MODEL_OPTION}
+          />
+        ) : (
+          <Input
+            value={modelId}
+            onChange={(e) => {
+              setManualModelId(true);
+              setModelId(e.target.value);
+            }}
+            aria-label={t`Model id`}
+            placeholder="exact-model-id"
+            className="mt-2"
+          />
+        )}
+        {probeModels.length && manualModelId ? (
+          <Button
+            variant="link"
+            size="xs"
+            className="mt-2 px-0 text-muted-foreground"
+            onClick={() => {
+              setManualModelId(false);
+              setModelId("");
+            }}
+          >
+            <Trans>Use a found model</Trans>
+          </Button>
+        ) : null}
+      </div>
+      {isUnlistedCompatibleModel(modelId, probeModels) ? (
+        <p className="mt-2 text-muted-foreground" role="status">
+          <Trans>The server didn’t list this model.</Trans>
+        </p>
+      ) : null}
+      {probing ? (
+        <p className="mt-2 text-muted-foreground" role="status">
+          <Trans>Finding…</Trans>
+        </p>
+      ) : null}
+      {probeError ? (
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <p className="text-destructive" role="status">
+            {probeError}
+          </p>
+          <Button type="button" variant="outline" size="xs" onClick={discoverModels}>
+            <Trans>Try again</Trans>
+          </Button>
+        </div>
+      ) : null}
+      {endpointPreset ? null : (
+        <Disclosure className="mt-4 text-body text-muted-foreground" summary={t`Advanced`}>
+          <ModelHeadersEditor
+            rows={headerRows}
+            onChange={(rows) => {
+              setHeaderRows(rows);
+              resetOpenAiCompatibleProbe();
+            }}
+          />
+        </Disclosure>
+      )}
+    </div>
+  );
+}
+
+/** Signing in with a subscription: the start button, then the code or link to finish. */
+function SubscriptionSignIn({ model }: { model: OnboardingModel }) {
+  const {
+    beginSelectedSubscriptionSignIn,
+    cancelOAuthAttempt,
+    codeCopied,
+    copyOAuthCode,
+    reportSignInStep,
+    oauth,
+    oauthPending,
+    pasteCode,
+    selected,
+    setPasteCode,
+    signInLabel,
+    submitOAuthCode,
+  } = model;
+
+  return (
+    <div className="mt-4">
+      <SubscriptionSignInSteps
+        oauth={oauth}
+        setup={selected?.signInSetup}
+        startLabel={signInLabel}
+        starting={oauthPending}
+        onStart={() => beginSelectedSubscriptionSignIn()}
+        onRestart={() => {
+          cancelOAuthAttempt("replaced");
+          beginSelectedSubscriptionSignIn();
+        }}
+        codeCopied={codeCopied}
+        onCopyCode={copyOAuthCode}
+        pasteCode={pasteCode}
+        onPasteCodeChange={setPasteCode}
+        onSubmitCode={() => void submitOAuthCode()}
+        onPageOpened={() => reportSignInStep("page_opened")}
+      />
+    </div>
+  );
+}
