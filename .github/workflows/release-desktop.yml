@@ -122,8 +122,9 @@ jobs:
           mkdir -p apps/desktop/build
           cp "$RUNNER_TEMP/server-bundle/server-bundle.json" apps/desktop/build/server-bundle.json
 
-      - name: Configure the macOS repository update feed
-        if: runner.os == 'macOS'
+      # Every platform's packaged update feed points at this repository, whatever the
+      # committed electron-builder publish defaults say.
+      - name: Configure the repository update feed
         run: node apps/desktop/scripts/release-feed.mjs apps/desktop/package.json
 
       - name: Require macOS signing and notarization credentials
@@ -153,7 +154,7 @@ jobs:
         env:
           # Optional: without it the release still ships and hides passkeys on macOS.
           PROVISIONING_PROFILE: ${{ secrets.DESKTOP_MAC_PROVISIONING_PROFILE }}
-          PROFILE_PATH: ${{ runner.temp }}/rakazo.provisionprofile
+          PROFILE_PATH: ${{ runner.temp }}/zeyluna.provisionprofile
           ENTITLEMENTS_PATH: ${{ runner.temp }}/entitlements.passkeys.plist
         run: |
           set -euo pipefail
@@ -214,7 +215,7 @@ jobs:
           PASSKEY_ENTITLEMENTS: ${{ steps.passkeys.outputs.entitlements }}
         run: |
           set -euo pipefail
-          app="apps/desktop/out/mac-universal/Rakazo.app"
+          app="apps/desktop/out/mac-universal/Zeyluna.app"
           codesign --verify --deep --strict --verbose=2 "$app"
           # Without this entitlement the hardened runtime silences the microphone.
           # Check the app and every helper it signs, and require the value to be true.
@@ -252,9 +253,9 @@ jobs:
           RELEASE_VERSION: ${{ needs.validate.outputs.version }}
         run: |
           set -euo pipefail
-          bundle="$RUNNER_TEMP/server-bundle/rakazo-server-darwin-arm64-$RELEASE_VERSION.tar.xz"
+          bundle="$RUNNER_TEMP/server-bundle/zeyluna-server-darwin-arm64-$RELEASE_VERSION.tar.xz"
           cmp "$RUNNER_TEMP/server-bundle/server-bundle.json" \
-            "apps/desktop/out/mac-universal/Rakazo.app/Contents/Resources/server-bundle.json"
+            "apps/desktop/out/mac-universal/Zeyluna.app/Contents/Resources/server-bundle.json"
           node -e '
             const [descriptor, file] = process.argv.slice(1);
             const { sha256, size } = JSON.parse(require("node:fs").readFileSync(descriptor, "utf8"));
@@ -269,7 +270,7 @@ jobs:
         if: runner.os == 'macOS'
         shell: bash
         run: |
-          app="apps/desktop/out/mac-universal/Rakazo.app"
+          app="apps/desktop/out/mac-universal/Zeyluna.app"
           native="$app/Contents/Resources/app.asar.unpacked/node_modules"
           lipo "$native/@koromix/koffi-darwin-x64/darwin_x64/koffi.node" -verify_arch x86_64
           lipo "$native/@koromix/koffi-darwin-arm64/darwin_arm64/koffi.node" -verify_arch arm64
@@ -283,7 +284,7 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c "Print :com.apple.security.device.audio-input" "$entitlements")" = true
           rm -f "$entitlements"
           "$speech" xx < /dev/null | grep -Fq '"language-not-supported"'
-          ELECTRON_RUN_AS_NODE=1 "$app/Contents/MacOS/Rakazo" -e '
+          ELECTRON_RUN_AS_NODE=1 "$app/Contents/MacOS/Zeyluna" -e '
             const { createRequire } = require("node:module");
             const appRequire = createRequire(`${process.argv[1]}/Contents/Resources/app.asar/package.json`);
             const koffi = appRequire("koffi");
@@ -352,7 +353,7 @@ jobs:
           if ($executables.Count -lt 2) { throw "Windows installer or application was not created." }
           $config = "apps/desktop/out/win-unpacked/resources/app-update.yml"
           $feed = Get-Content -Raw $config
-          foreach ($expected in @("provider: github", "owner: elie222", "repo: rakazo")) {
+          foreach ($expected in @("provider: github", "owner: lorenzocadet002-sketch", "repo: zeyluna")) {
             if ($feed -notmatch "(?m)^$([regex]::Escape($expected))\r?$") {
               throw "Windows update config missing '$expected'."
             }
@@ -396,8 +397,8 @@ jobs:
           test -n "$config"
           test -f "$config"
           grep -Fqx "provider: github" "$config"
-          grep -Fqx "owner: elie222" "$config"
-          grep -Fqx "repo: rakazo" "$config"
+          grep -Fqx "owner: lorenzocadet002-sketch" "$config"
+          grep -Fqx "repo: zeyluna" "$config"
           test -f apps/desktop/out/latest-linux.yml
           grep -Fqx "version: $RELEASE_VERSION" apps/desktop/out/latest-linux.yml
       - name: Sign Linux AppImage updates
@@ -449,7 +450,7 @@ jobs:
             apps/desktop/out/*.exe
             apps/desktop/out/latest*.yml
             apps/desktop/out/*.zip
-            apps/desktop/out/rakazo-server-*.tar.xz
+            apps/desktop/out/zeyluna-server-*.tar.xz
             apps/desktop/out/server-bundle.json
           if-no-files-found: error
           compression-level: 0
@@ -495,7 +496,7 @@ jobs:
           while IFS= read -r platform; do
             case "$platform" in
               macos)
-                test -s "release-artifacts/rakazo-server-darwin-arm64-$RELEASE_VERSION.tar.xz"
+                test -s "release-artifacts/zeyluna-server-darwin-arm64-$RELEASE_VERSION.tar.xz"
                 test -s release-artifacts/server-bundle.json
                 test -f release-artifacts/latest-mac.yml
                 compgen -G 'release-artifacts/*.dmg' >/dev/null
@@ -562,7 +563,7 @@ jobs:
           node scripts/release/desktop-release.mjs notes "$RELEASE_VERSION" > "$RUNNER_TEMP/release-notes.md"
           gh release create "$RELEASE_TAG" release-artifacts/* \
             --draft --notes-file "$RUNNER_TEMP/release-notes.md" --generate-notes \
-            --title "Rakazo $RELEASE_TAG" --verify-tag
+            --title "Zeyluna $RELEASE_TAG" --verify-tag
       - name: Publish the completed release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -607,7 +608,7 @@ jobs:
           tar -xzf "$archive" -C "$RUNNER_TEMP" komac
           release="https://github.com/${GITHUB_REPOSITORY}/releases"
           "$RUNNER_TEMP/komac" update Rakazo.Rakazo --version "$RELEASE_VERSION" \
-            --urls "$release/download/$RELEASE_TAG/Rakazo-Setup-$RELEASE_VERSION.exe" \
+            --urls "$release/download/$RELEASE_TAG/Zeyluna-Setup-$RELEASE_VERSION.exe" \
             --release-notes-url "$release/tag/$RELEASE_TAG" --submit
 
   snap:
