@@ -1,4 +1,4 @@
-# Run Zeyluna and its computers on k3s
+# Run Zeyluna AI and its computers on k3s
 
 English | [한국어](./ko-KR/self-host-kubernetes.md)
 
