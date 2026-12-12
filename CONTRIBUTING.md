@@ -132,5 +132,6 @@ capability config, fixtures, logs, or snapshots; use the encrypted secret store 
 
 | Address                                           | Use for                                               |
 | ------------------------------------------------- | ----------------------------------------------------- |
-| [SECURITY.md](SECURITY.md)                        | Vulnerabilities only                                  |
-| [GitHub issues](https://github.com/lorenzocadet002-sketch/zeyluna/issues) | User and support questions                            |
+| [security.zeylunaai@gmail.com](mailto:security.zeylunaai@gmail.com) | Vulnerabilities only — see [SECURITY.md](SECURITY.md) |
+| [support.zeylunaai@gmail.com](mailto:support.zeylunaai@gmail.com) | User and support questions |
+| [tt6338033@gmail.com](mailto:tt6338033@gmail.com) | General contact |
