@@ -12,10 +12,6 @@ on:
   push:
     tags: ["v*"]
   workflow_call:
-    secrets:
-      LEGACY_GHCR_TOKEN:
-        description: Writes the personal account's packages that installs made before the move pull.
-        required: false
   # Only what the image definitions consume directly. A source change that breaks the app's build
   # fails ci.yml's production builds first, and main still builds every image before it deploys.
   pull_request:
@@ -81,7 +77,7 @@ jobs:
     steps:
       - id: repo
         # Image names must be lowercase; a repository's owner or name may not be.
-        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/zeyluna" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
@@ -89,7 +85,7 @@ jobs:
       - id: meta
         uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5.10.0
         with:
-          images: ${{ steps.repo.outputs.image }}/${{ matrix.name }}
+          images: ${{ steps.repo.outputs.image }}-${{ matrix.name }}
           tags: type=sha,prefix=sha-
       - id: image
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
@@ -167,7 +163,7 @@ jobs:
     steps:
       - id: repo
         # Image names must be lowercase; a repository's owner or name may not be.
-        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/zeyluna" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
@@ -182,7 +178,7 @@ jobs:
         uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5.10.0
         with:
           # Labels only; publication applies tags after validation.
-          images: ${{ steps.repo.outputs.image }}/${{ matrix.name }}
+          images: ${{ steps.repo.outputs.image }}-${{ matrix.name }}
           tags: type=sha,prefix=sha-
       - id: build
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
@@ -195,7 +191,7 @@ jobs:
           # The app's zstd layers unpack with far less CPU on the server than gzip ones.
           # The app's filesystem is also written locally so the credential scan needs no registry pull.
           outputs: |
-            type=image,name=${{ steps.repo.outputs.image }}/${{ matrix.name }},push-by-digest=true,name-canonical=true,push=true${{ matrix.name == 'app' && ',oci-mediatypes=true,compression=zstd' || '' }}
+            type=image,name=${{ steps.repo.outputs.image }}-${{ matrix.name }},push-by-digest=true,name-canonical=true,push=true${{ matrix.name == 'app' && ',oci-mediatypes=true,compression=zstd' || '' }}
             ${{ matrix.name == 'app' && 'type=tar,dest=/tmp/rootfs.tar' || '' }}
           # GET /health can report the exact source commit without a deployment-supplied override.
           build-args: ${{ matrix.name == 'app' && format('GIT_SHA={0}', github.sha) || '' }}
@@ -259,7 +255,7 @@ jobs:
     steps:
       - id: repo
         # Image names must be lowercase; a repository's owner or name may not be.
-        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/zeyluna" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
@@ -274,7 +270,7 @@ jobs:
         uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5.10.0
         with:
           # Labels only; publication applies tags after validation.
-          images: ${{ steps.repo.outputs.image }}/${{ matrix.name }}
+          images: ${{ steps.repo.outputs.image }}-${{ matrix.name }}
           tags: type=sha,prefix=sha-
       - id: build
         uses: depot/build-push-action@98e78adca7817480b8185f474a400b451d74e287 # v1.18.0
@@ -287,7 +283,7 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           # A fork can publish only to its own namespace; no credential can redirect this value.
           # The app's zstd layers unpack with far less CPU on the server than gzip ones.
-          outputs: type=image,name=${{ steps.repo.outputs.image }}/${{ matrix.name }},push-by-digest=true,name-canonical=true,push=true${{ matrix.name == 'app' && ',oci-mediatypes=true,compression=zstd' || '' }}
+          outputs: type=image,name=${{ steps.repo.outputs.image }}-${{ matrix.name }},push-by-digest=true,name-canonical=true,push=true${{ matrix.name == 'app' && ',oci-mediatypes=true,compression=zstd' || '' }}
           build-args: ${{ matrix.name == 'app' && format('GIT_SHA={0}', github.sha) || '' }}
           provenance: mode=max
           sbom: true
@@ -301,7 +297,7 @@ jobs:
       - name: Check the app image ships no credentials
         if: matrix.name == 'app' && steps.build.outcome == 'success'
         env:
-          IMAGE: ${{ steps.repo.outputs.image }}/app@${{ steps.build.outputs.digest }}
+          IMAGE: ${{ steps.repo.outputs.image }}-app@${{ steps.build.outputs.digest }}
         # Exporting a filesystem needs no emulation, so one runner checks both platforms.
         run: |
           set -euo pipefail
@@ -323,12 +319,8 @@ jobs:
       - if: steps.build.outcome == 'success'
         uses: ./.github/actions/publish-image
         with:
-          image: ${{ steps.repo.outputs.image }}/${{ matrix.name }}
+          image: ${{ steps.repo.outputs.image }}-${{ matrix.name }}
           digests-directory: /tmp/digests
-          # Installs made before the repository moved still pull the personal account's packages.
-          # Only main and release tags publish there, so only they receive the token.
-          mirror-image: ${{ github.repository == 'rakazobot/rakazo' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && format('ghcr.io/elie222/rakazo/{0}', matrix.name) || '' }}
-          mirror-token: ${{ github.repository == 'rakazobot/rakazo' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && secrets.LEGACY_GHCR_TOKEN || '' }}
 
   publish:
     name: Publish ${{ matrix.name }} image
@@ -357,7 +349,7 @@ jobs:
     steps:
       - id: repo
         # Image names must be lowercase; a repository's owner or name may not be.
-        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/zeyluna" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
@@ -373,9 +365,5 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - uses: ./.github/actions/publish-image
         with:
-          image: ${{ steps.repo.outputs.image }}/${{ matrix.name }}
+          image: ${{ steps.repo.outputs.image }}-${{ matrix.name }}
           digests-directory: /tmp/digests
-          # Installs made before the repository moved still pull the personal account's packages.
-          # Only main and release tags publish there, so only they receive the token.
-          mirror-image: ${{ github.repository == 'rakazobot/rakazo' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && format('ghcr.io/elie222/rakazo/{0}', matrix.name) || '' }}
-          mirror-token: ${{ github.repository == 'rakazobot/rakazo' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && secrets.LEGACY_GHCR_TOKEN || '' }}
