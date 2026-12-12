@@ -1,4 +1,4 @@
-# Run Zeyluna as separate services
+# Run Zeyluna AI as separate services
 
 Run each part of Zeyluna as its own process, with a PostgreSQL server, file storage and secrets that
 you provide. Nothing here depends on one machine or one cloud: any platform that runs containers
