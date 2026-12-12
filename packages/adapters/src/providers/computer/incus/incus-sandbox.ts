@@ -31,7 +31,7 @@ import { computerGoneError } from "../../../computers/sandbox/sandbox-errors.js"
 
 const DEFAULT_PROJECT = "default";
 // Pin a release tag or digest with INCUS_SANDBOX_COMPUTER_IMAGE in production.
-const DEFAULT_COMPUTER_IMAGE = "ghcr.io/elie222/rakazo/computer:edge";
+const DEFAULT_COMPUTER_IMAGE = "ghcr.io/lorenzocadet002-sketch/zeyluna-computer:edge";
 // The Docker computer's default ceilings, in Incus units.
 const DEFAULT_CPU_LIMIT = "2";
 const DEFAULT_MEMORY_LIMIT = "2GiB";

@@ -8,7 +8,7 @@ import { waitFor } from "./wait.js";
 
 const USAGE = `Zeyluna command-line interface
 
-Usage: rakazo <command> [options]
+Usage: zeyluna <command> [options]
 
   login [--url <server>] [--key <api key>]   Record the server address and API key
   bots                                       List the agents available to you
@@ -88,7 +88,7 @@ export async function main(argv: string[]): Promise<number> {
   const config = await loadConfig();
   if (!config)
     throw new Error(
-      "No login is recorded. Run `rakazo login`, or set RAKAZO_URL and RAKAZO_API_KEY.",
+      "No login is recorded. Run `zeyluna login`, or set RAKAZO_URL and RAKAZO_API_KEY.",
     );
   const client = createClient(config);
   const [sub, first, ...words] = rest;
@@ -101,7 +101,7 @@ export async function main(argv: string[]): Promise<number> {
   }
   if (command === "chat") {
     const [bot, ...message] = rest;
-    if (!bot || message.length === 0) throw new Error("Usage: rakazo chat <agent> <message>");
+    if (!bot || message.length === 0) throw new Error("Usage: zeyluna chat <agent> <message>");
     let reply = "";
     for await (const text of client.chat(bot, message.join(" "))) {
       // JSON output waits for the whole reply, so a script reads one object.
@@ -157,7 +157,7 @@ main(process.argv.slice(2)).then(
         : error instanceof Error
           ? error.message
           : String(error);
-    process.stderr.write(`rakazo: ${message}\n`);
+    process.stderr.write(`zeyluna: ${message}\n`);
     process.exitCode = 1;
   },
 );

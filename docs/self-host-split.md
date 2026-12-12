@@ -11,7 +11,7 @@ inside the cluster, see [Kubernetes / k3s installation](./self-host-kubernetes.m
 
 ## What you run
 
-One image, `ghcr.io/elie222/rakazo/app`, holds all the code
+One image, `ghcr.io/lorenzocadet002-sketch/zeyluna-app`, holds all the code
 ([published images and tags](./self-host-upgrading.md#published-images-and-tags)). Each part starts
 it with a different command.
 

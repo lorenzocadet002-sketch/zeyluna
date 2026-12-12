@@ -28,7 +28,7 @@ const native = vi.hoisted(() => ({
 vi.mock("electron", () => ({
   app: {
     getAppPath: () => "/fake/desktop",
-    name: "Rakazo",
+    name: "Zeyluna",
     focus: vi.fn(),
     once: native.onQuit,
     setBadgeCount: native.setBadgeCount,
@@ -126,8 +126,8 @@ describe("desktop tray quick ask", () => {
       menuItems()
         .map(({ label }) => label)
         .slice(0, 4),
-    ).toEqual(["Recent Bots", "Design", undefined, "Quick Ask"]);
-    expect(menuItems()[1]?.accessibilityLabel).toBe("Design, unread");
+    ).toEqual(["Recent agents", "Design", undefined, "Quick Ask"]);
+    expect(menuItems()[1]?.accessibilityLabel).toBe("Design (unread)");
     expect(menuItems()[1]?.badge).toBeDefined();
     choose("Design");
     expect(window.focus).toHaveBeenCalledOnce();
@@ -137,7 +137,7 @@ describe("desktop tray quick ask", () => {
     window.webContents.emit("did-navigate-in-page");
     expect(menuItems().some(({ label }) => label === "Design")).toBe(true);
     window.webContents.emit("did-navigate");
-    expect(menuItems().some(({ label }) => label === "Recent Bots")).toBe(false);
+    expect(menuItems().some(({ label }) => label === "Recent agents")).toBe(false);
   });
 
   it("marks unread bots in the label on macOS versions without native menu badges", () => {
@@ -145,7 +145,7 @@ describe("desktop tray quick ask", () => {
     handler("desktop.tray.setRecentBots")({ sender: testWindow().webContents } as never, [bot]);
     expect(menuItems()[1]).toMatchObject({
       label: "● Design",
-      accessibilityLabel: "Design, unread",
+      accessibilityLabel: "Design (unread)",
       badge: undefined,
     });
   });
@@ -221,9 +221,9 @@ describe("desktop tray quick ask", () => {
     handler("desktop.tray.setRecentBots")({ sender: testWindow().webContents } as never, [bot]);
     expect(menuItems().map(({ label }) => label)).toEqual([
       "Quick Ask",
-      "Open Rakazo",
+      "Open Zeyluna",
       undefined,
-      "Quit Rakazo",
+      "Quit Zeyluna",
     ]);
   });
 

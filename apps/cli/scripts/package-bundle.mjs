@@ -13,7 +13,10 @@ const manifest = {
   repository,
   engines,
   publishConfig,
-  bin: { rakazo: bin.rakazo.replace("./dist/", "./") },
+  bin: {
+    zeyluna: bin.zeyluna.replace("./dist/", "./"),
+    rakazo: bin.rakazo.replace("./dist/", "./"),
+  },
   files: ["rakazo.js"],
 };
 writeFileSync(

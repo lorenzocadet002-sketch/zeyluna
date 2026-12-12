@@ -24,7 +24,7 @@ import { BOOT_SCRIPT, EXEC_WRAPPER } from "./exe-boot.js";
 import type { ExeClient, ExeVm } from "./exe-client.js";
 
 // Pin a release tag or digest with EXE_SANDBOX_COMPUTER_IMAGE in production.
-const DEFAULT_COMPUTER_IMAGE = "ghcr.io/elie222/rakazo/computer:edge";
+const DEFAULT_COMPUTER_IMAGE = "ghcr.io/lorenzocadet002-sketch/zeyluna-computer:edge";
 const DEFAULT_READY_TIMEOUT_MS = 180_000;
 /** A new VM pulls the computer image first. */
 const CREATE_TIMEOUT_MS = 10 * 60_000;

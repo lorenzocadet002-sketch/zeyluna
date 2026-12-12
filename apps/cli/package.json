@@ -1,13 +1,13 @@
 {
   "name": "@rakazo/cli",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
   "description": "Delegate work to your Zeyluna agents from a terminal or a script.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/elie222/rakazo.git",
+    "url": "git+https://github.com/lorenzocadet002-sketch/zeyluna.git",
     "directory": "apps/cli"
   },
   "engines": {
@@ -17,6 +17,7 @@
     "access": "public"
   },
   "bin": {
+    "zeyluna": "./dist/rakazo.js",
     "rakazo": "./dist/rakazo.js"
   },
   "scripts": {

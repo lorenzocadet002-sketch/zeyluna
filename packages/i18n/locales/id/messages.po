@@ -1250,7 +1250,7 @@ msgstr "Salah satu file ruang kerja yang dipilih tidak bisa diimpor. Hapus centa
 
 #: apps/mobile/app/paywall.tsx
 msgid "A subscription is required to use Rakazo."
-msgstr "Langganan diperlukan untuk menggunakan Rakazo."
+msgstr "Langganan diperlukan untuk menggunakan Zeyluna."
 
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
@@ -1765,7 +1765,7 @@ msgstr "AI termasuk"
 
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
 msgid "AI included with Rakazo"
-msgstr "AI termasuk dengan Rakazo"
+msgstr "AI termasuk dengan Zeyluna"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "AI models"
@@ -1906,7 +1906,7 @@ msgstr "Izinkan ponsel terhubung"
 
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Allow Rakazo to use Speech Recognition and the microphone in System Settings."
-msgstr "Izinkan Rakazo menggunakan Pengenalan Suara dan mikrofon di Pengaturan Sistem."
+msgstr "Izinkan Zeyluna menggunakan Pengenalan Suara dan mikrofon di Pengaturan Sistem."
 
 #: apps/mobile/lib/calls/call-session.ts
 #: apps/mobile/lib/composer/composer-dictation.ts
@@ -3509,11 +3509,11 @@ msgstr "Pilih folder"
 #: apps/web/src/components/billing/CreditChoice.tsx
 #: apps/web/src/components/billing/SubscriptionGate.tsx
 msgid "Choose how to use Rakazo"
-msgstr "Pilih cara menggunakan Rakazo"
+msgstr "Pilih cara menggunakan Zeyluna"
 
 #: apps/mobile/lib/api/client-update.ts
 msgid "Choose where you installed Rakazo."
-msgstr "Pilih lokasi tempat Anda menginstal Rakazo."
+msgstr "Pilih lokasi tempat Anda menginstal Zeyluna."
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Choose your {home} folder, or a backup of it."
@@ -4080,7 +4080,7 @@ msgstr "Hubungkan AI Anda"
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
 msgid "Connect your own API key in Models or choose Rakazo credits in Billing."
-msgstr "Hubungkan kunci API Anda sendiri di Model atau pilih kredit Rakazo di Penagihan."
+msgstr "Hubungkan kunci API Anda sendiri di Model atau pilih kredit Zeyluna di Penagihan."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-catalog.ts
@@ -7231,7 +7231,7 @@ msgstr "Berakhir dalam {reset}"
 
 #: apps/web/src/pages/shell/composer/github-star-prompt.tsx
 msgid "Enjoying Rakazo?"
-msgstr "Menikmati Rakazo?"
+msgstr "Menikmati Zeyluna?"
 
 #: packages/i18n/src/user-error.ts
 msgid "Enter a password"
@@ -8204,7 +8204,7 @@ msgstr "Cara upgrade"
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
 msgid "How will you use Rakazo?"
-msgstr "Bagaimana Anda akan menggunakan Rakazo?"
+msgstr "Bagaimana Anda akan menggunakan Zeyluna?"
 
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
 msgid "http://127.0.0.1:8000/v1"
@@ -8360,7 +8360,7 @@ msgstr "Dalam rapat"
 
 #: apps/mobile/app/pair.tsx
 msgid "In the Rakazo desktop app, open Settings → Computers → Phone access to scan the QR code or paste a pairing link below."
-msgstr "Di aplikasi desktop Rakazo, buka Pengaturan → Komputer → Akses ponsel untuk memindai kode QR atau tempel tautan pemasangan di bawah."
+msgstr "Di aplikasi desktop Zeyluna, buka Pengaturan → Komputer → Akses ponsel untuk memindai kode QR atau tempel tautan pemasangan di bawah."
 
 #: apps/mobile/app/(settings)/plugin.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
@@ -8377,7 +8377,7 @@ msgstr "Sedang digunakan"
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 msgid "In your browser, sign in and paste this code when asked. Then return to Rakazo."
-msgstr "Di browser Anda, masuk lalu tempel kode ini saat diminta. Kemudian kembali ke Rakazo."
+msgstr "Di browser Anda, masuk lalu tempel kode ini saat diminta. Kemudian kembali ke Zeyluna."
 
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Inactive"
@@ -10582,7 +10582,7 @@ msgstr "Tidak ada di {organizationName}. Mereka hanya akan melihat Ruang ini."
 
 #: apps/web/src/pages/shell/bots/import-status.ts
 msgid "Not in Rakazo's catalog"
-msgstr "Tidak ada di katalog Rakazo"
+msgstr "Tidak ada di katalog Zeyluna"
 
 #: apps/mobile/app/(settings)/integrations.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
@@ -10611,12 +10611,12 @@ msgstr "Bukan di situs HTTPS"
 
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Not reviewed by Rakazo. Only add it if you trust this address."
-msgstr "Tidak ditinjau oleh Rakazo. Hanya tambahkan jika Anda memercayai alamat ini."
+msgstr "Tidak ditinjau oleh Zeyluna. Hanya tambahkan jika Anda memercayai alamat ini."
 
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
 msgid "Not reviewed by Rakazo. Review the source before adding."
-msgstr "Tidak ditinjau oleh Rakazo. Tinjau sumbernya sebelum menambahkan."
+msgstr "Tidak ditinjau oleh Zeyluna. Tinjau sumbernya sebelum menambahkan."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
@@ -10643,11 +10643,11 @@ msgstr "Tidak terkirim. Ketuk untuk coba lagi"
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 #: apps/web/src/pages/shell/bots/import-status.ts
 msgid "Not supported in Rakazo"
-msgstr "Tidak didukung di Rakazo"
+msgstr "Tidak didukung di Zeyluna"
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Not used by Rakazo"
-msgstr "Tidak digunakan oleh Rakazo"
+msgstr "Tidak digunakan oleh Zeyluna"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-catalog.ts
@@ -10844,7 +10844,7 @@ msgstr "Hanya masukkan kode yang dikirimkan {host} kepada Anda."
 
 #: apps/mobile/app/pair.tsx
 msgid "Only for Rakazo running locally on your computer. If you use a server, enter its address on the previous screen instead."
-msgstr "Hanya untuk Rakazo yang berjalan secara lokal di komputer Anda. Jika Anda menggunakan server, masukkan alamatnya di layar sebelumnya."
+msgstr "Hanya untuk Zeyluna yang berjalan secara lokal di komputer Anda. Jika Anda menggunakan server, masukkan alamatnya di layar sebelumnya."
 
 #: apps/mobile/components/routines/routine-email-trigger.tsx
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
@@ -11003,7 +11003,7 @@ msgstr "Buka foto {0} dari {1}"
 #: apps/web/src/pages/auth/Redeem.tsx
 #: apps/web/src/pages/SharedPage.tsx
 msgid "Open Rakazo"
-msgstr "Buka Rakazo"
+msgstr "Buka Zeyluna"
 
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 msgid "Open settings"
@@ -11932,23 +11932,23 @@ msgstr "Kutipan"
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Rakazo"
-msgstr "Rakazo"
+msgstr "Zeyluna"
 
 #: apps/mobile/app/(settings)/billing.tsx
 msgid "Rakazo credits"
-msgstr "Kredit Rakazo"
+msgstr "Kredit Zeyluna"
 
 #: apps/mobile/lib/billing/self-hosted-support.ts
 msgid "Rakazo is free to self-host. If you'd like to support it, subscribers can email support@rakazo.com for help."
-msgstr "Rakazo gratis untuk di-host sendiri. Jika Anda ingin mendukungnya, pelanggan dapat mengirim email ke support@rakazo.com untuk bantuan."
+msgstr "Zeyluna gratis untuk di-host sendiri. Jika Anda ingin mendukungnya, pelanggan dapat mengirim email ke https://github.com/lorenzocadet002-sketch/zeyluna/issues untuk bantuan."
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "rakazo-shared and IDs starting with bot- are reserved for Rakazo."
-msgstr "rakazo-shared dan ID yang diawali bot- dicadangkan untuk Rakazo."
+msgstr "rakazo-shared dan ID yang diawali bot- dicadangkan untuk Zeyluna."
 
 #: apps/mobile/app/(settings)/account.tsx
 msgid "Rate Rakazo"
-msgstr "Beri nilai Rakazo"
+msgstr "Beri nilai Zeyluna"
 
 #. placeholder {0}: number.format(rating)
 #: apps/mobile/components/thread/products-block.tsx
@@ -12028,7 +12028,7 @@ msgstr "Ingat dari bank"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Recall from this peer; save to Rakazo’s own peers."
-msgstr "Ingat dari rekan ini; simpan ke rekan Rakazo sendiri."
+msgstr "Ingat dari rekan ini; simpan ke rekan Zeyluna sendiri."
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Recall only"
@@ -12853,7 +12853,7 @@ msgstr "Kembali ke kotak masuk"
 #: apps/web/src/pages/integrations/ConnectionCallback.tsx
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 msgid "Return to Rakazo"
-msgstr "Kembali ke Rakazo"
+msgstr "Kembali ke Zeyluna"
 
 #. placeholder {0}: bot.name
 #. placeholder {0}: row.name
@@ -13693,7 +13693,7 @@ msgstr "Atur rutinitas, tetap fokus"
 
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Set up Rakazo"
-msgstr "Siapkan Rakazo"
+msgstr "Siapkan Zeyluna"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/components/calls/CallCard.tsx
@@ -14049,7 +14049,7 @@ msgstr "Masuk ke {0} lagi"
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Sign in to Rakazo"
-msgstr "Masuk ke Rakazo"
+msgstr "Masuk ke Zeyluna"
 
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Sign in to the desktop app on a computer to let your bots use it."
@@ -14089,7 +14089,7 @@ msgstr "Daftar"
 
 #: apps/mobile/app/sign-in.tsx
 msgid "Sign up for Rakazo"
-msgstr "Daftar ke Rakazo"
+msgstr "Daftar ke Zeyluna"
 
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
 msgid "Sign-in button label"
@@ -14488,7 +14488,7 @@ msgstr "Mulai koneksi dari klien MCP Anda."
 
 #: apps/mobile/app/paywall.tsx
 msgid "Start using Rakazo"
-msgstr "Mulai gunakan Rakazo"
+msgstr "Mulai gunakan Zeyluna"
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
@@ -14693,7 +14693,7 @@ msgstr "Dukung seharga $25 / bulan"
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/mobile/lib/billing/self-hosted-support.ts
 msgid "Support Rakazo"
-msgstr "Dukung Rakazo"
+msgstr "Dukung Zeyluna"
 
 #: apps/mobile/app/(settings)/model-settings.tsx
 #: apps/web/src/pages/model-settings/model-settings-panel.tsx
@@ -14847,11 +14847,11 @@ msgstr "Uji koneksi"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Thanks for being an early user. Running Rakazo in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
-msgstr "Terima kasih telah menjadi pengguna awal. Menjalankan Rakazo di cloud membutuhkan biaya nyata, sehingga kini berbayar. Layanan ini tetap gratis jika Anda <0>self-host</0>."
+msgstr "Terima kasih telah menjadi pengguna awal. Menjalankan Zeyluna di cloud membutuhkan biaya nyata, sehingga kini berbayar. Layanan ini tetap gratis jika Anda <0>self-host</0>."
 
 #: apps/mobile/app/paywall.tsx
 msgid "Thanks for being an early user. Running Rakazo in the cloud has real costs, so it's now paid. It's still free if you self-host."
-msgstr "Terima kasih telah menjadi pengguna awal. Menjalankan Rakazo di cloud membutuhkan biaya nyata, sehingga kini berbayar. Layanan ini tetap gratis jika Anda self-host."
+msgstr "Terima kasih telah menjadi pengguna awal. Menjalankan Zeyluna di cloud membutuhkan biaya nyata, sehingga kini berbayar. Layanan ini tetap gratis jika Anda self-host."
 
 #: apps/mobile/components/bots/bot-email.tsx
 #: apps/web/src/components/BotEmailAddressField.tsx
@@ -14860,7 +14860,7 @@ msgstr "Alamat tersebut tidak tersedia"
 
 #: apps/mobile/app/pair.tsx
 msgid "That doesn’t look like a Rakazo pairing link."
-msgstr "Sepertinya ini bukan tautan pemasangan Rakazo."
+msgstr "Sepertinya ini bukan tautan pemasangan Zeyluna."
 
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That doesn’t look like a URL"
@@ -14868,7 +14868,7 @@ msgstr "Itu tidak terlihat seperti URL"
 
 #: apps/web/src/lib/bots/agent-import-errors.ts
 msgid "That isn't a bot export from Rakazo."
-msgstr "Itu bukan ekspor bot dari Rakazo."
+msgstr "Itu bukan ekspor bot dari Zeyluna."
 
 #: apps/mobile/lib/bots/grok-bot-import.ts
 msgid "That isn't a Grok Bot export. Choose the .zip or paste the Bot's whole reply."
@@ -14880,7 +14880,7 @@ msgstr "Itu bukan ekspor Bot Grok. Tempel seluruh balasan Bot."
 
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That URL did not look like a Rakazo server"
-msgstr "URL tersebut tidak terlihat seperti server Rakazo"
+msgstr "URL tersebut tidak terlihat seperti server Zeyluna"
 
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That URL is missing a host"
@@ -15061,7 +15061,7 @@ msgstr "Token masuk kedaluwarsa atau dicabut. Hubungkan kembali penyedia model t
 #: apps/mobile/app/meeting-transcript.tsx
 #: apps/web/src/pages/shell/meetings/meeting-transcript.tsx
 msgid "The transcript will be removed from Rakazo."
-msgstr "Transkrip akan dihapus dari Rakazo."
+msgstr "Transkrip akan dihapus dari Zeyluna."
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
@@ -15255,7 +15255,7 @@ msgstr "Email ini sudah memiliki akun. Masuk dengan cara yang sama seperti sebel
 #: apps/mobile/lib/bots/grok-bot-import.ts
 #: apps/web/src/lib/bots/agent-import-errors.ts
 msgid "This export is newer than Rakazo can read. Update Rakazo and try again."
-msgstr "Ekspor ini lebih baru daripada yang dapat dibaca Rakazo. Perbarui Rakazo dan coba lagi."
+msgstr "Ekspor ini lebih baru daripada yang dapat dibaca Zeyluna. Perbarui Zeyluna dan coba lagi."
 
 #: apps/mobile/lib/bots/grok-bot-import.ts
 #: apps/web/src/lib/bots/agent-import-errors.ts
@@ -15455,7 +15455,7 @@ msgstr "Server ini tidak meminta otorisasi browser."
 
 #: apps/web/src/pages/routines/routine-editor/mcp-event-fields.tsx
 msgid "This server has no events Rakazo can watch"
-msgstr "Server ini tidak memiliki acara yang dapat dipantau Rakazo"
+msgstr "Server ini tidak memiliki acara yang dapat dipantau Zeyluna"
 
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "This server is already connected. Disconnect it first to authorize again."
@@ -15487,7 +15487,7 @@ msgstr "Ruang ini menyimpan brankasnya sendiri. Botnya menyimpan dan menggunakan
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 msgid "This subscription sign-in is not available in Rakazo yet. Use a deployment credential or choose another provider."
-msgstr "Masuk dengan langganan ini belum tersedia di Rakazo. Gunakan kredensial penerapan atau pilih penyedia lain."
+msgstr "Masuk dengan langganan ini belum tersedia di Zeyluna. Gunakan kredensial penerapan atau pilih penyedia lain."
 
 #: apps/mobile/app/(settings)/bot-template.tsx
 msgid "This template is no longer available."
@@ -16052,7 +16052,7 @@ msgstr "Progres pembaruan"
 
 #: apps/web/src/lib/integrations/meeting-calendar-connect.ts
 msgid "Update Rakazo to connect your calendar from the desktop app."
-msgstr "Perbarui Rakazo untuk menghubungkan kalender Anda dari aplikasi desktop."
+msgstr "Perbarui Zeyluna untuk menghubungkan kalender Anda dari aplikasi desktop."
 
 #: apps/mobile/lib/api/client-update.ts
 #: apps/web/src/lib/platform/client-update.ts
@@ -16250,7 +16250,7 @@ msgstr "Gunakan input terproteksi untuk kata sandi."
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Use Rakazo credits"
-msgstr "Gunakan kredit Rakazo"
+msgstr "Gunakan kredit Zeyluna"
 
 #: apps/mobile/components/settings/space-bots-model.tsx
 msgid "Use space default"
@@ -16590,7 +16590,7 @@ msgstr "Selamat datang kembali"
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
 msgid "Welcome to Rakazo"
-msgstr "Selamat datang di Rakazo"
+msgstr "Selamat datang di Zeyluna"
 
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "What about its memories?"
@@ -16603,7 +16603,7 @@ msgstr "Apa yang dapat digunakan ruang ini?"
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
 msgid "What do you most want Rakazo to help with?"
-msgstr "Dalam hal apa Anda paling ingin dibantu oleh Rakazo?"
+msgstr "Dalam hal apa Anda paling ingin dibantu oleh Zeyluna?"
 
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "What do you want me on first?"

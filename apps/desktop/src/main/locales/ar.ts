@@ -5,14 +5,14 @@ export const AR_MESSAGES: Record<string, string> = {
   "Check for Updates…": "التحقق من وجود تحديثات…",
   "Computer Access…": "الوصول إلى الحاسوب…",
   "Revoke Local Computer Access": "إبطال الوصول إلى الحاسوب المحلي",
-  "Change Rakazo Server…": "تغيير خادم Rakazo…",
+  "Change Zeyluna Server…": "تغيير خادم Zeyluna…",
   "Switch Server": "تبديل الخادم",
   "Add Server…": "إضافة خادم…",
   "Hide {name}": "إخفاء {name}",
   "Hide Others": "إخفاء الآخرين",
   "Show All": "إظهار الكل",
   "Quick Ask": "سؤال سريع",
-  "Open Rakazo": "فتح Rakazo",
+  "Open Zeyluna": "فتح Zeyluna",
   "Recent Bots": "البوتات الأخيرة",
   "{name}, unread": "{name}، غير مقروءة",
   "1 unread chat": "محادثة واحدة غير مقروءة",
@@ -51,24 +51,24 @@ export const AR_MESSAGES: Record<string, string> = {
   "Checking for Updates…": "جارٍ التحقق من وجود تحديثات…",
   "Downloading Update…": "جارٍ تنزيل التحديث…",
   "Restart to Update…": "إعادة التشغيل للتحديث…",
-  "Downloading Rakazo {version}…": "جارٍ تنزيل Rakazo {version}…",
-  "Rakazo {version} is ready to install.": "Rakazo {version} جاهز للتثبيت.",
+  "Downloading Zeyluna {version}…": "جارٍ تنزيل Zeyluna {version}…",
+  "Zeyluna {version} is ready to install.": "Zeyluna {version} جاهز للتثبيت.",
   Restart: "إعادة التشغيل",
   Later: "لاحقًا",
   "Could not install the update.": "تعذّر تثبيت التحديث.",
   "Could not check for updates.": "تعذّر التحقق من وجود تحديثات.",
-  "Rakazo is up to date.": "Rakazo محدَّث.",
+  "Zeyluna is up to date.": "Zeyluna محدَّث.",
   "Version {version}": "الإصدار {version}",
   "Automatic updates are turned off for this install.": "التحديثات التلقائية متوقفة لهذا التثبيت.",
   "Automatic updates only run in an installed build.":
     "لا تعمل التحديثات التلقائية إلا في نسخة مثبّتة.",
   "No desktop releases are published for this build yet.":
     "لم يُنشر أي إصدار لسطح المكتب لهذه النسخة بعد.",
-  "Move Rakazo to Applications to install updates.":
-    "انقل Rakazo إلى Applications لتثبيت التحديثات.",
+  "Move Zeyluna to Applications to install updates.":
+    "انقل Zeyluna إلى Applications لتثبيت التحديثات.",
   "Free up disk space to install updates.": "حرّر مساحة على القرص لتثبيت التحديثات.",
-  "This update could not be verified. Reinstall Rakazo from a trusted download.":
-    "تعذّر التحقق من هذا التحديث. أعد تثبيت Rakazo من مصدر تنزيل موثوق.",
+  "This update could not be verified. Reinstall Zeyluna from a trusted download.":
+    "تعذّر التحقق من هذا التحديث. أعد تثبيت Zeyluna من مصدر تنزيل موثوق.",
   "The update could not be completed. Try again later.": "تعذّر إكمال التحديث. حاول مرة أخرى لاحقًا.",
   "Could not reach the update server.": "تعذّر الوصول إلى خادم التحديثات.",
 
@@ -92,16 +92,16 @@ export const AR_MESSAGES: Record<string, string> = {
     "توجد محاولة تسجيل دخول نشطة بالفعل. ألغِها وأعد المحاولة.",
   "Could not open browser sign-in. Close other sign-in attempts and retry.":
     "تعذّر فتح تسجيل الدخول عبر المتصفح. أغلق محاولات تسجيل الدخول الأخرى وأعد المحاولة.",
-  "Sign-in callback rejected. Return to Rakazo to retry.":
-    "رُفض رد تسجيل الدخول. عُد إلى Rakazo لإعادة المحاولة.",
-  "You can close this tab and return to Rakazo.":
-    "يمكنك إغلاق علامة التبويب هذه والعودة إلى Rakazo.",
+  "Sign-in callback rejected. Return to Zeyluna to retry.":
+    "رُفض رد تسجيل الدخول. عُد إلى Zeyluna لإعادة المحاولة.",
+  "You can close this tab and return to Zeyluna.":
+    "يمكنك إغلاق علامة التبويب هذه والعودة إلى Zeyluna.",
 
   // Setup window
-  "Set up Rakazo": "إعداد Rakazo",
-  "Quit Rakazo": "إنهاء Rakazo",
-  "Welcome to Rakazo": "مرحبًا بك في Rakazo",
-  "Choose where Rakazo runs.": "اختر مكان تشغيل Rakazo.",
+  "Set up Zeyluna": "إعداد Zeyluna",
+  "Quit Zeyluna": "إنهاء Zeyluna",
+  "Welcome to Zeyluna": "مرحبًا بك في Zeyluna",
+  "Choose where Zeyluna runs.": "اختر مكان تشغيل Zeyluna.",
   Instance: "المثيل",
   "This computer": "هذا الحاسوب",
   "Existing instance": "مثيل موجود",
@@ -114,15 +114,15 @@ export const AR_MESSAGES: Record<string, string> = {
   Continue: "متابعة",
   Retry: "إعادة المحاولة",
   "Getting ready…": "جارٍ التجهيز…",
-  "Downloading Rakazo…": "جارٍ تنزيل Rakazo…",
-  "Starting Rakazo…": "جارٍ تشغيل Rakazo…",
+  "Downloading Zeyluna…": "جارٍ تنزيل Zeyluna…",
+  "Starting Zeyluna…": "جارٍ تشغيل Zeyluna…",
   "Almost ready…": "على وشك الانتهاء…",
-  "Rakazo is ready.": "Rakazo جاهز.",
+  "Zeyluna is ready.": "Zeyluna جاهز.",
   "{size} downloaded": "تم تنزيل {size}",
   "{done} of {total}": "{done} من {total}",
   "Connecting…": "جارٍ الاتصال…",
   "Checking…": "جارٍ التحقق…",
-  "Rakazo answered at {url}.": "استجاب Rakazo على {url}.",
+  "Zeyluna answered at {url}.": "استجاب Zeyluna على {url}.",
   "Enter a server address first.": "أدخل عنوان خادم أولًا.",
   "Could not save that address.": "تعذّر حفظ هذا العنوان.",
   "Could not save that address. Try again.": "تعذّر حفظ هذا العنوان. حاول مرة أخرى.",
@@ -130,8 +130,8 @@ export const AR_MESSAGES: Record<string, string> = {
   "Could not start the local stack. Try again.": "تعذّر تشغيل المكدس المحلي. حاول مرة أخرى.",
   "Could not run the connection check. Try again.": "تعذّر إجراء التحقق من الاتصال. حاول مرة أخرى.",
   "Setup bridge unavailable.": "جسر الإعداد غير متاح.",
-  "Setup could not start. Quit Rakazo and try again.":
-    "تعذّر بدء الإعداد. أنهِ Rakazo وحاول مرة أخرى.",
+  "Setup could not start. Quit Zeyluna and try again.":
+    "تعذّر بدء الإعداد. أنهِ Zeyluna وحاول مرة أخرى.",
 
   // Connecting to a server
   "Enter a server address.": "أدخل عنوان خادم.",
@@ -139,9 +139,9 @@ export const AR_MESSAGES: Record<string, string> = {
   "Enter a valid server address. Public servers require HTTPS; a new local instance must use localhost.":
     "أدخل عنوان خادم صالحًا. تتطلب الخوادم العامة HTTPS؛ ويجب أن يستخدم المثيل المحلي الجديد localhost.",
   "Invalid custom headers": "ترويسات مخصصة غير صالحة",
-  "That address redirects elsewhere. Enter the final Rakazo server address.":
-    "يعيد هذا العنوان التوجيه إلى مكان آخر. أدخل العنوان النهائي لخادم Rakazo.",
-  "That address did not respond like a Rakazo server.": "لم يستجب هذا العنوان كخادم Rakazo.",
+  "That address redirects elsewhere. Enter the final Zeyluna server address.":
+    "يعيد هذا العنوان التوجيه إلى مكان آخر. أدخل العنوان النهائي لخادم Zeyluna.",
+  "That address did not respond like a Zeyluna server.": "لم يستجب هذا العنوان كخادم Zeyluna.",
   "The server answered with HTTP {status}.": "استجاب الخادم بالرمز HTTP {status}.",
   "Timed out reaching that address.": "انتهت المهلة أثناء الوصول إلى هذا العنوان.",
   "Nothing is listening at that address yet.": "لا توجد خدمة تستمع على هذا العنوان بعد.",
@@ -165,8 +165,8 @@ export const AR_MESSAGES: Record<string, string> = {
     "تعذّر حفظ الإعداد. تمت استعادة المثيل السابق.",
   "Connected, but could not save setup for the next launch. Try Continue again.":
     "تم الاتصال، لكن تعذّر حفظ الإعداد للتشغيل التالي. جرّب «متابعة» مرة أخرى.",
-  "The app-managed Rakazo services are not ready. Retry setup.":
-    "خدمات Rakazo التي يديرها التطبيق ليست جاهزة. أعد محاولة الإعداد.",
+  "The app-managed Zeyluna services are not ready. Retry setup.":
+    "خدمات Zeyluna التي يديرها التطبيق ليست جاهزة. أعد محاولة الإعداد.",
 
   // Docker
   "Docker is installed, but Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin.":
@@ -188,10 +188,10 @@ export const AR_MESSAGES: Record<string, string> = {
     "توقف Docker عن الاستجابة. شغّل Docker، ثم أعد المحاولة.",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Docker Compose غير موجود. ثبّت Docker Desktop أو docker-compose-plugin، ثم أعد المحاولة.",
-  "Downloading Rakazo images failed. Check the output below, then retry.":
-    "فشل تنزيل صور Rakazo. راجع المخرجات أدناه، ثم أعد المحاولة.",
-  "Rakazo services did not start. Check the output below, then retry.":
-    "لم تبدأ خدمات Rakazo. راجع المخرجات أدناه، ثم أعد المحاولة.",
+  "Downloading Zeyluna images failed. Check the output below, then retry.":
+    "فشل تنزيل صور Zeyluna. راجع المخرجات أدناه، ثم أعد المحاولة.",
+  "Zeyluna services did not start. Check the output below, then retry.":
+    "لم تبدأ خدمات Zeyluna. راجع المخرجات أدناه، ثم أعد المحاولة.",
   "The stack started but the web app did not answer. Retry, and check the output below.":
     "بدأ المكدس لكن تطبيق الويب لم يستجب. أعد المحاولة وراجع المخرجات أدناه.",
   "Could not prepare the local stack. Retry.": "تعذّر تجهيز المكدس المحلي. أعد المحاولة.",
@@ -214,15 +214,15 @@ export const AR_MESSAGES: Record<string, string> = {
   "Chat Details": "تفاصيل المحادثة",
   Help: "مساعدة",
   "Keyboard Shortcuts": "اختصارات لوحة المفاتيح",
-  "Downloading Rakazo failed. Check the internet connection, then retry.":
-    "فشل تنزيل Rakazo. تحقق من الاتصال بالإنترنت، ثم أعد المحاولة.",
+  "Downloading Zeyluna failed. Check the internet connection, then retry.":
+    "فشل تنزيل Zeyluna. تحقق من الاتصال بالإنترنت، ثم أعد المحاولة.",
   "Could not move your data from Docker. Check the output below, then retry.":
     "تعذّر نقل بياناتك من Docker. راجع المخرجات أدناه، ثم أعد المحاولة.",
   "The computer runtime already running is too old. Update or quit it, then retry.":
     "بيئة تشغيل الحاسوب العاملة حاليًا قديمة جدًا. حدّثها أو أنهِها، ثم أعد المحاولة.",
-  "Your Rakazo data is in a different computer runtime. Quit the one running, then retry.":
-    "بيانات Rakazo موجودة في بيئة تشغيل حاسوب أخرى. أنهِ البيئة العاملة، ثم أعد المحاولة.",
-  "Run Rakazo without Docker?": "هل تريد تشغيل Rakazo دون Docker؟",
+  "Your Zeyluna data is in a different computer runtime. Quit the one running, then retry.":
+    "بيانات Zeyluna موجودة في بيئة تشغيل حاسوب أخرى. أنهِ البيئة العاملة، ثم أعد المحاولة.",
+  "Run Zeyluna without Docker?": "هل تريد تشغيل Zeyluna دون Docker؟",
   "Your bots and data move over. Docker is stopped, not removed.":
     "تُنقل بوتاتك وبياناتك. يُوقَف Docker ولا يُزال.",
   Move: "نقل",
@@ -230,11 +230,11 @@ export const AR_MESSAGES: Record<string, string> = {
   "Nothing to install.": "لا يوجد ما يلزم تثبيته.",
   "Your data stays on this computer.": "تبقى بياناتك على هذا الحاسوب.",
   "Connect to a server you or your team already run.": "اتصل بخادم تشغّله أنت أو فريقك بالفعل.",
-  "Rakazo needs Docker Desktop to run on this computer.":
-    "يحتاج Rakazo إلى Docker Desktop للعمل على هذا الحاسوب.",
-  "Rakazo needs Docker to run on this computer.": "يحتاج Rakazo إلى Docker للعمل على هذا الحاسوب.",
-  "Docker Desktop is a free app that runs Rakazo in the background. Install it and open it once.":
-    "Docker Desktop تطبيق مجاني يشغّل Rakazo في الخلفية. ثبّته وافتحه مرة واحدة.",
+  "Zeyluna needs Docker Desktop to run on this computer.":
+    "يحتاج Zeyluna إلى Docker Desktop للعمل على هذا الحاسوب.",
+  "Zeyluna needs Docker to run on this computer.": "يحتاج Zeyluna إلى Docker للعمل على هذا الحاسوب.",
+  "Docker Desktop is a free app that runs Zeyluna in the background. Install it and open it once.":
+    "Docker Desktop تطبيق مجاني يشغّل Zeyluna في الخلفية. ثبّته وافتحه مرة واحدة.",
   "Install Docker Engine and start it.": "ثبّت Docker Engine وشغّله.",
   "Download Docker Desktop": "تنزيل Docker Desktop",
   "Install Docker": "تثبيت Docker",
@@ -243,19 +243,19 @@ export const AR_MESSAGES: Record<string, string> = {
   "Starting {app}…": "جارٍ تشغيل {app}…",
   "Docker is installed but not running. Start the Docker service to continue.":
     "Docker مثبّت لكنه لا يعمل. شغّل خدمة Docker للمتابعة.",
-  "Rakazo stopped unexpectedly.": "توقف Rakazo بشكل غير متوقع.",
+  "Zeyluna stopped unexpectedly.": "توقف Zeyluna بشكل غير متوقع.",
   Reload: "إعادة التحميل",
   "Mac app control": "التحكم في تطبيقات Mac",
   "Set up Mac app control": "إعداد التحكم في تطبيقات Mac",
-  "Commands already work. To use apps, allow Accessibility and Screen Recording for Rakazo in System Settings, then restart Rakazo.":
-    "الأوامر تعمل بالفعل. لاستخدام التطبيقات، اسمح لـ Rakazo بإمكانية الوصول وتسجيل الشاشة من إعدادات النظام، ثم أعد تشغيل Rakazo.",
+  "Commands already work. To use apps, allow Accessibility and Screen Recording for Zeyluna in System Settings, then restart Zeyluna.":
+    "الأوامر تعمل بالفعل. لاستخدام التطبيقات، اسمح لـ Zeyluna بإمكانية الوصول وتسجيل الشاشة من إعدادات النظام، ثم أعد تشغيل Zeyluna.",
   "Open System Settings": "فتح إعدادات النظام",
-  "Restart Rakazo": "إعادة تشغيل Rakazo",
+  "Restart Zeyluna": "إعادة تشغيل Zeyluna",
   "Not Now": "ليس الآن",
-  "Restart Rakazo to finish setup": "أعد تشغيل Rakazo لإنهاء الإعداد",
+  "Restart Zeyluna to finish setup": "أعد تشغيل Zeyluna لإنهاء الإعداد",
   // Page apps
   "Keep on Top": "إبقاء في المقدمة",
-  "Open in Rakazo": "فتح في Rakazo",
+  "Open in Zeyluna": "فتح في Zeyluna",
   "Uninstall…": "إزالة التثبيت…",
   "Uninstall {name}?": "هل تريد إزالة تثبيت {name}؟",
   Uninstall: "إزالة التثبيت",

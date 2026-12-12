@@ -45,7 +45,7 @@ signed-in session, and mobile also pauses it while the app is in the background.
 - Readings are not saved on the page, its revisions, share links, reviews, PDFs or exports. Each
   reading is limited to 256 KB and a reader's refreshes are rate limited.
 - Pages opened from a shared link, previews, reviews and PDFs show the snapshot.
-- Live data is read, and refreshed automatically, on web, desktop and mobile. Rakazo Exact shows
+- Live data is read, and refreshed automatically, on web, desktop and mobile. Zeyluna Exact shows
   the snapshot.
 
 ## Find your pages

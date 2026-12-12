@@ -75,7 +75,7 @@ RAKAZO_BACKUP_MIN_FREE_GB=5
 获取与当前运行版本对应的脚本和服务单元，然后启用定时器：
 
 ```bash
-base=https://raw.githubusercontent.com/elie222/rakazo/vX.Y.Z/infra
+base=https://raw.githubusercontent.com/lorenzocadet002-sketch/zeyluna/vX.Y.Z/infra
 sudo curl -fsSL "$base/compose/backup-prod.sh" -o /usr/local/sbin/rakazo-backup
 sudo chmod 755 /usr/local/sbin/rakazo-backup
 for unit in rakazo-backup.service rakazo-backup.timer; do
@@ -96,7 +96,7 @@ sudo systemctl start rakazo-backup.service
 获取脚本，并对复制过去的加密快照运行：
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/elie222/rakazo/vX.Y.Z/infra/compose/backup-drill.sh
+curl -fsSLO https://raw.githubusercontent.com/lorenzocadet002-sketch/zeyluna/vX.Y.Z/infra/compose/backup-drill.sh
 bash backup-drill.sh ./<stamp> rakazo-backup.key
 ```
 
@@ -326,7 +326,7 @@ ssh deploy@app.example.com \
 
 ## 在不同实例间迁移账号
 
-在不同 Rakazo 实例之间迁移账号，可在旧实例“设置 → 导出数据”，在新实例导入。
+在不同 Zeyluna 实例之间迁移账号，可在旧实例“设置 → 导出数据”，在新实例导入。
 导出 ZIP 包含所属空间的机器人、聊天、文件、记忆、例行任务、技能、工作区文件，以及自己拥有空间的看板。
 ZIP 中的内容已解密，应保密保存。导入会创建自己拥有的新空间，例行任务默认关闭。
 模型密钥和其他连接凭据（包括应用、MCP 服务器和消息集成）不会迁移，需重新连接。

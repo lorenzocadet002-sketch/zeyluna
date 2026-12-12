@@ -5,7 +5,7 @@ routines, and computer, and you can reach it from the web, desktop, and mobile a
 
 ## Start with your first bot
 
-1. Sign in at [app.rakazo.com](https://app.rakazo.com), or run your own instance with the
+1. Sign in at [Zeyluna](https://github.com/lorenzocadet002-sketch/zeyluna), or run your own instance with the
    [self-hosting guide](./self-host.md).
 2. When you set up a new account, Zeyluna creates your first bot, **Chief**. On the web and
    desktop, Chief's chat opens automatically. On mobile, tap **Chief** in the bot list. If

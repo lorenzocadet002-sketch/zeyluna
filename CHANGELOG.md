@@ -1,10 +1,20 @@
 # Changelog
 
-Notable product changes in Rakazo. See GitHub Releases for tagged builds.
+Notable product changes in Zeyluna. See GitHub Releases for tagged builds.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
+
+## [0.1.1] - 2026-12-12
+
+### Changed
+
+- Camouflage complet, noms et adresses seulement, fonctions inchangées : textes visibles, documentation, site et locales en Zeyluna ; liens vers le dépôt Zeyluna ; CLI `zeyluna` (alias `rakazo` conservé) ; images Docker publiées sous `ghcr.io/lorenzocadet002-sketch/zeyluna-{app,computer,updater}` ; commandes d'installation pointant vers le dépôt Zeyluna. Attribution « basé sur Rakazo (Apache-2.0) » conservée.
+
+## [0.1.0] - 2026-12-12
+
+- Première version publique de Zeyluna, basée sur Rakazo 0.26.0 (Apache-2.0) : nom, logo, principe, fournisseurs/clés API et modèles locaux.
 
 ## [0.26.0] - 2026-12-11
 

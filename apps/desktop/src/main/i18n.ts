@@ -12,11 +12,11 @@ const ENGLISH_MESSAGES: DesktopMessages = {
   "Check for Updates…": "Check for Updates…",
   "Computer Access…": "Computer Access…",
   "Revoke Local Computer Access": "Revoke access to this computer",
-  "Change Rakazo Server…": "Change Zeyluna server…",
+  "Change Zeyluna Server…": "Change Zeyluna server…",
   "Switch Server": "Switch Server",
   "Add Server…": "Add Server…",
   "Quick Ask": "Quick Ask",
-  "Open Rakazo": "Open Zeyluna",
+  "Open Zeyluna": "Open Zeyluna",
   "Recent Bots": "Recent agents",
   "{name}, unread": "{name} (unread)",
   "1 unread chat": "1 unread conversation",
@@ -31,22 +31,22 @@ const ENGLISH_MESSAGES: DesktopMessages = {
   "Checking for Updates…": "Checking for Updates…",
   "Downloading Update…": "Downloading the update…",
   "Restart to Update…": "Restart to complete the update…",
-  "Downloading Rakazo {version}…": "Downloading Zeyluna {version}…",
-  "Rakazo {version} is ready to install.": "Zeyluna {version} is ready to be installed.",
+  "Downloading Zeyluna {version}…": "Downloading Zeyluna {version}…",
+  "Zeyluna {version} is ready to install.": "Zeyluna {version} is ready to be installed.",
   Later: "Remind me later",
   "Could not install the update.": "The update could not be installed.",
   "Could not check for updates.": "The update check could not be completed.",
-  "Rakazo is up to date.": "Zeyluna is up to date.",
+  "Zeyluna is up to date.": "Zeyluna is up to date.",
   "Automatic updates are turned off for this install.":
     "Automatic updates are disabled for this installation.",
   "Automatic updates only run in an installed build.":
     "Automatic updates require an installed version of the application.",
   "No desktop releases are published for this build yet.":
     "No desktop release is available for this version yet.",
-  "Move Rakazo to Applications to install updates.":
+  "Move Zeyluna to Applications to install updates.":
     "Move Zeyluna to the Applications folder to install updates.",
   "Free up disk space to install updates.": "Free up disk space before installing updates.",
-  "This update could not be verified. Reinstall Rakazo from a trusted download.":
+  "This update could not be verified. Reinstall Zeyluna from a trusted download.":
     "This update could not be verified. Reinstall Zeyluna from a trusted source.",
   "The update could not be completed. Try again later.":
     "The update could not be completed. Please try again later.",
@@ -67,22 +67,22 @@ const ENGLISH_MESSAGES: DesktopMessages = {
     "A sign-in attempt is already in progress. Cancel it, then try again.",
   "Could not open browser sign-in. Close other sign-in attempts and retry.":
     "Browser sign-in could not be opened. Close any other sign-in attempts, then try again.",
-  "Sign-in callback rejected. Return to Rakazo to retry.":
+  "Sign-in callback rejected. Return to Zeyluna to retry.":
     "The sign-in response was rejected. Return to Zeyluna to try again.",
-  "You can close this tab and return to Rakazo.":
+  "You can close this tab and return to Zeyluna.":
     "You may now close this tab and return to Zeyluna.",
-  "Set up Rakazo": "Set up Zeyluna",
-  "Quit Rakazo": "Quit Zeyluna",
-  "Welcome to Rakazo": "Welcome to Zeyluna",
-  "Choose where Rakazo runs.": "Select where Zeyluna should run.",
+  "Set up Zeyluna": "Set up Zeyluna",
+  "Quit Zeyluna": "Quit Zeyluna",
+  "Welcome to Zeyluna": "Welcome to Zeyluna",
+  "Choose where Zeyluna runs.": "Select where Zeyluna should run.",
   "Existing instance": "Connect to an existing instance",
   "Check connection": "Test the connection",
   "Getting ready…": "Preparing…",
-  "Downloading Rakazo…": "Downloading Zeyluna…",
-  "Starting Rakazo…": "Starting Zeyluna…",
+  "Downloading Zeyluna…": "Downloading Zeyluna…",
+  "Starting Zeyluna…": "Starting Zeyluna…",
   "Almost ready…": "Finalising setup…",
-  "Rakazo is ready.": "Zeyluna is ready.",
-  "Rakazo answered at {url}.": "Zeyluna responded at {url}.",
+  "Zeyluna is ready.": "Zeyluna is ready.",
+  "Zeyluna answered at {url}.": "Zeyluna responded at {url}.",
   "Enter a server address first.": "Enter a server address to continue.",
   "Could not save that address.": "That address could not be saved.",
   "Could not save that address. Try again.": "That address could not be saved. Please try again.",
@@ -93,16 +93,16 @@ const ENGLISH_MESSAGES: DesktopMessages = {
   "Could not run the connection check. Try again.":
     "The connection test could not be run. Please try again.",
   "Setup bridge unavailable.": "The setup service is unavailable.",
-  "Setup could not start. Quit Rakazo and try again.":
+  "Setup could not start. Quit Zeyluna and try again.":
     "Setup could not start. Quit Zeyluna, then try again.",
   "Enter a server address.": "Please enter a server address.",
   "Enter a valid http:// or https:// address.": "Please enter a valid http:// or https:// address.",
   "Enter a valid server address. Public servers require HTTPS; a new local instance must use localhost.":
     "Please enter a valid server address. Public servers require HTTPS, and a new local instance must use localhost.",
   "Invalid custom headers": "The custom headers are not valid",
-  "That address redirects elsewhere. Enter the final Rakazo server address.":
+  "That address redirects elsewhere. Enter the final Zeyluna server address.":
     "That address redirects elsewhere. Enter the final Zeyluna server address.",
-  "That address did not respond like a Rakazo server.":
+  "That address did not respond like a Zeyluna server.":
     "That address did not respond as a Zeyluna server.",
   "The server answered with HTTP {status}.": "The server responded with HTTP status {status}.",
   "Timed out reaching that address.": "The connection to that address timed out.",
@@ -127,7 +127,7 @@ const ENGLISH_MESSAGES: DesktopMessages = {
     "The setup could not be saved. The previous instance has been restored.",
   "Connected, but could not save setup for the next launch. Try Continue again.":
     "The connection succeeded, but the setup could not be saved for the next launch. Select Continue to try again.",
-  "The app-managed Rakazo services are not ready. Retry setup.":
+  "The app-managed Zeyluna services are not ready. Retry setup.":
     "The Zeyluna services managed by the application are not ready. Run setup again.",
   "Could not check Docker Compose. Check the output below, then retry.":
     "Docker Compose could not be checked. Review the output below, then try again.",
@@ -147,9 +147,9 @@ const ENGLISH_MESSAGES: DesktopMessages = {
     "Docker is no longer responding. Start Docker, then try again.",
   "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then retry.":
     "Docker Compose is missing. Install Docker Desktop or the docker-compose-plugin, then try again.",
-  "Downloading Rakazo images failed. Check the output below, then retry.":
+  "Downloading Zeyluna images failed. Check the output below, then retry.":
     "The Zeyluna images could not be downloaded. Review the output below, then try again.",
-  "Rakazo services did not start. Check the output below, then retry.":
+  "Zeyluna services did not start. Check the output below, then retry.":
     "The Zeyluna services did not start. Review the output below, then try again.",
   "The stack started but the web app did not answer. Retry, and check the output below.":
     "The local services started, but the web application did not respond. Try again and review the output below.",
@@ -167,15 +167,15 @@ const ENGLISH_MESSAGES: DesktopMessages = {
   "New Group Chat": "New group conversation",
   "Connect Apps…": "Connect applications…",
   "Chat Details": "Conversation details",
-  "Downloading Rakazo failed. Check the internet connection, then retry.":
+  "Downloading Zeyluna failed. Check the internet connection, then retry.":
     "Zeyluna could not be downloaded. Check the internet connection, then try again.",
   "Could not move your data from Docker. Check the output below, then retry.":
     "Your data could not be transferred from Docker. Review the output below, then try again.",
   "The computer runtime already running is too old. Update or quit it, then retry.":
     "The computer runtime currently running is too old. Update it or quit it, then try again.",
-  "Your Rakazo data is in a different computer runtime. Quit the one running, then retry.":
+  "Your Zeyluna data is in a different computer runtime. Quit the one running, then retry.":
     "Your Zeyluna data is held by a different computer runtime. Quit the one currently running, then try again.",
-  "Run Rakazo without Docker?": "Run Zeyluna without Docker?",
+  "Run Zeyluna without Docker?": "Run Zeyluna without Docker?",
   "Your bots and data move over. Docker is stopped, not removed.":
     "Your agents and data will be transferred. Docker will be stopped, not removed.",
   Move: "Move",
@@ -184,27 +184,27 @@ const ENGLISH_MESSAGES: DesktopMessages = {
   "Your data stays on this computer.": "Your data remains on this computer.",
   "Connect to a server you or your team already run.":
     "Connect to a server that you or your team already operates.",
-  "Rakazo needs Docker Desktop to run on this computer.":
+  "Zeyluna needs Docker Desktop to run on this computer.":
     "Zeyluna requires Docker Desktop to run on this computer.",
-  "Rakazo needs Docker to run on this computer.":
+  "Zeyluna needs Docker to run on this computer.":
     "Zeyluna requires Docker to run on this computer.",
-  "Docker Desktop is a free app that runs Rakazo in the background. Install it and open it once.":
+  "Docker Desktop is a free app that runs Zeyluna in the background. Install it and open it once.":
     "Docker Desktop is a free application that runs Zeyluna in the background. Install it and open it once.",
   "Install Docker Engine and start it.": "Install Docker Engine, then start it.",
   "Docker is installed but not running. Open it to continue.":
     "Docker is installed but is not running. Open it to continue.",
   "Docker is installed but not running. Start the Docker service to continue.":
     "Docker is installed but is not running. Start the Docker service to continue.",
-  "Rakazo stopped unexpectedly.": "Zeyluna stopped unexpectedly.",
+  "Zeyluna stopped unexpectedly.": "Zeyluna stopped unexpectedly.",
   "Mac app control": "Mac app control",
   "Set up Mac app control": "Set up Mac app control",
-  "Commands already work. To use apps, allow Accessibility and Screen Recording for Rakazo in System Settings, then restart Rakazo.":
+  "Commands already work. To use apps, allow Accessibility and Screen Recording for Zeyluna in System Settings, then restart Zeyluna.":
     "Commands already work. To let agents use applications, allow Accessibility and Screen Recording for Zeyluna in System Settings, then restart Zeyluna.",
-  "Restart Rakazo": "Restart Zeyluna",
+  "Restart Zeyluna": "Restart Zeyluna",
   "Not Now": "Not Now",
-  "Restart Rakazo to finish setup": "Restart Zeyluna to complete setup",
+  "Restart Zeyluna to finish setup": "Restart Zeyluna to complete setup",
   "Keep on Top": "Keep on Top",
-  "Open in Rakazo": "Open in Zeyluna",
+  "Open in Zeyluna": "Open in Zeyluna",
   "Allow {name} to ask its bot?": "Allow {name} to consult its agent?",
   "Allow {name} to show notifications?": "Allow {name} to show notifications?",
   "{name} was removed.": "{name} has been removed.",

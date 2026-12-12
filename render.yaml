@@ -1,8 +1,8 @@
 # Deploy to Render Blueprint. See infra/render/README.md.
 databases:
-  - name: rakazo-db
-    databaseName: rakazo
-    user: rakazo
+  - name: zeyluna-db
+    databaseName: zeyluna
+    user: zeyluna
     plan: 0.5c-1g
     postgresMajorVersion: "16"
     # Reachable only from services on this account's private network.
@@ -10,7 +10,7 @@ databases:
 
 services:
   - type: web
-    name: rakazo
+    name: zeyluna
     runtime: docker
     plan: 1c-2g
     dockerfilePath: ./infra/render/Dockerfile
@@ -20,7 +20,7 @@ services:
     healthCheckPath: /
     autoDeployTrigger: "off"
     disk:
-      name: rakazo-data
+      name: zeyluna-data
       mountPath: /data
       sizeGB: 10
     envVars:
@@ -30,7 +30,7 @@ services:
         generateValue: true
       - key: DATABASE_URL
         fromDatabase:
-          name: rakazo-db
+          name: zeyluna-db
           property: connectionString
       - key: BETTER_AUTH_SECRET
         generateValue: true

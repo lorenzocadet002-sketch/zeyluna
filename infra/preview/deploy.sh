@@ -4,12 +4,12 @@
 # the image only moves from the local Docker daemon to the host's registry.
 #
 # Env: PR, HEAD_SHA, IMAGE (local tag), FLY_API_TOKEN, FLY_ORG, REGION, GH_TOKEN, REPO,
-# APP_PREFIX (default rakazo-pr), MACHINE_HIGH_WATER (default 90).
+# APP_PREFIX (default zeyluna-pr), MACHINE_HIGH_WATER (default 90).
 set -euo pipefail
 
 [[ $PR =~ ^[1-9][0-9]*$ ]] || { echo "Bad pull request number" >&2; exit 1; }
 [[ $HEAD_SHA =~ ^[0-9a-f]{40}$ ]] || { echo "Bad commit" >&2; exit 1; }
-app="${APP_PREFIX:-rakazo-pr}-$PR"
+app="${APP_PREFIX:-zeyluna-pr}-$PR"
 here=$(cd "$(dirname "$0")" && pwd)
 
 if ! python3 "$here/reclaim-capacity.py"; then
@@ -44,7 +44,7 @@ marker="<!-- rakazo-preview -->"
 commit_marker=$(python3 "$here/../../.github/scripts/pr-screenshots.py" marker "$HEAD_SHA")
 body="$marker
 $commit_marker
-**Preview:** https://$app.fly.dev · \`preview@example.com\` / \`rakazo-preview-demo\` · ${HEAD_SHA:0:7}"
+**Preview:** https://$app.fly.dev · \`preview@example.com\` / \`zeyluna-preview-demo\` · ${HEAD_SHA:0:7}"
 existing=$(gh api "repos/$REPO/issues/$PR/comments" --paginate \
   --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$marker\"))) | .id" |
   head -n 1)

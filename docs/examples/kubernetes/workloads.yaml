@@ -24,7 +24,7 @@ spec:
         fsGroupChangePolicy: OnRootMismatch
       containers:
         - name: api
-          image: ghcr.io/elie222/rakazo/app@sha256:cec37eeb8230131ebf3e8aaf752e09439558d05e3581c6990734e8b4b515adeb
+          image: ghcr.io/lorenzocadet002-sketch/zeyluna-app:latest # TODO pin the digest of the first published Zeyluna image
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -136,7 +136,7 @@ spec:
         fsGroupChangePolicy: OnRootMismatch
       containers:
         - name: worker
-          image: ghcr.io/elie222/rakazo/app@sha256:cec37eeb8230131ebf3e8aaf752e09439558d05e3581c6990734e8b4b515adeb
+          image: ghcr.io/lorenzocadet002-sketch/zeyluna-app:latest # TODO pin the digest of the first published Zeyluna image
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -223,7 +223,7 @@ spec:
         fsGroupChangePolicy: OnRootMismatch
       containers:
         - name: web
-          image: ghcr.io/elie222/rakazo/app@sha256:cec37eeb8230131ebf3e8aaf752e09439558d05e3581c6990734e8b4b515adeb
+          image: ghcr.io/lorenzocadet002-sketch/zeyluna-app:latest # TODO pin the digest of the first published Zeyluna image
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

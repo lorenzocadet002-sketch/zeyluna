@@ -131,7 +131,7 @@ describe("renderStackEnv", () => {
     expect(lines.some((line) => line.startsWith("RAKAZO_IMAGE_TAG="))).toBe(false);
     expect(lines.some((line) => line.startsWith("RAKAZO_COMPUTER_IMAGE_TAG="))).toBe(false);
     // Everything else, including the image names and empty optional keys, stays verbatim.
-    expect(lines).toContain("RAKAZO_IMAGE=ghcr.io/elie222/rakazo/app");
+    expect(lines).toContain("RAKAZO_IMAGE=ghcr.io/lorenzocadet002-sketch/zeyluna-app");
     expect(lines).toContain("SANDBOX_PROVIDER=docker");
     expect(lines).toContain("OPENROUTER_API_KEY=");
     expect(rendered.endsWith("\n")).toBe(template.endsWith("\n"));
@@ -385,11 +385,11 @@ describe("reduceStackState", () => {
   it("records why Docker is unavailable", () => {
     const state = reduceStackState(reduceStackState(start, { type: "check-start" }), {
       type: "docker-missing",
-      message: "Rakazo needs Docker to run on this computer.",
+      message: "Zeyluna requires Docker to run on this computer.",
     });
     expect(state).toMatchObject({
       phase: "docker-missing",
-      message: "Rakazo needs Docker to run on this computer.",
+      message: "Zeyluna requires Docker to run on this computer.",
     });
   });
 });
@@ -397,7 +397,7 @@ describe("reduceStackState", () => {
 describe("stackFailureMessage", () => {
   it("names the tag when images are not published yet", () => {
     expect(stackFailureMessage("image-not-found", "pulling", "v0.2.0")).toBe(
-      "Images for v0.2.0 are not published yet. Try again in a few minutes.",
+      "The images for v0.2.0 have not been published yet. Please try again in a few minutes.",
     );
   });
 
@@ -410,7 +410,7 @@ describe("stackFailureMessage", () => {
   });
 
   it("falls back to phase-specific wording", () => {
-    expect(stackFailureMessage("other", "pulling", "edge")).toContain("Downloading");
+    expect(stackFailureMessage("other", "pulling", "edge")).toContain("could not be downloaded");
     expect(stackFailureMessage("other", "starting", "edge")).toContain("did not start");
   });
 });
@@ -1018,7 +1018,7 @@ describe("LocalStackController", () => {
     const state = await stack.start();
     expect(state).toMatchObject({
       phase: "docker-missing",
-      message: "Rakazo needs Docker to run on this computer.",
+      message: "Zeyluna requires Docker to run on this computer.",
     });
     expect(calls).toEqual([]);
     await expect(stat(path.join(root, "stack", STACK_ENV_FILE))).rejects.toThrow();
@@ -1082,7 +1082,7 @@ describe("LocalStackController", () => {
     const state = await stack.start();
     expect(state).toMatchObject({
       phase: "failed",
-      message: "Could not check Docker Compose. Check the output below, then retry.",
+      message: "Docker Compose could not be checked. Review the output below, then try again.",
       output: [
         ...`${reply.stdout}\n${reply.stderr}`.split(/\r?\n/).filter(Boolean),
         `docker compose version --short exited with code ${reply.code}.`,
@@ -1095,7 +1095,7 @@ describe("LocalStackController", () => {
   it("names Docker Desktop when it is missing on macOS and Windows", async () => {
     const stack = controller({ platform: "darwin", exists: () => false });
     expect((await stack.start()).message).toBe(
-      "Rakazo needs Docker Desktop to run on this computer.",
+      "Zeyluna requires Docker Desktop to run on this computer.",
     );
   });
 
@@ -1108,7 +1108,7 @@ describe("LocalStackController", () => {
     const state = await stack.start();
     expect(state).toMatchObject({
       phase: "docker-not-running",
-      message: "Docker is installed but not running. Start the Docker service to continue.",
+      message: "Docker is installed but is not running. Start the Docker service to continue.",
     });
     expect(calls).toHaveLength(2);
   });
@@ -1161,7 +1161,7 @@ describe("LocalStackController", () => {
         args[0] === "info" ? { code: 1, stderr: "Cannot connect to the Docker daemon" } : ok(args),
     );
     expect((await stack.start()).message).toBe(
-      "Docker is installed but not running. Open it to continue.",
+      "Docker is installed but is not running. Open it to continue.",
     );
     expect(launched).toEqual([]);
   });
@@ -1181,7 +1181,7 @@ describe("LocalStackController", () => {
     expect((await stack.start()).message).toBe("Starting Docker Desktop…");
     clock = 90_000;
     expect((await stack.start()).message).toBe(
-      "Docker is installed but not running. Open it to continue.",
+      "Docker is installed but is not running. Open it to continue.",
     );
   });
 
@@ -1209,7 +1209,7 @@ describe("LocalStackController", () => {
     const state = await stack.start();
     expect(state).toMatchObject({
       phase: "failed",
-      message: "Images for v1.2.3 are not published yet. Try again in a few minutes.",
+      message: "The images for v1.2.3 have not been published yet. Please try again in a few minutes.",
       output: ["Error response from daemon: manifest unknown"],
     });
     expect(calls.map((call) => call.args[7] ?? call.args[0])).toEqual([
@@ -1227,7 +1227,7 @@ describe("LocalStackController", () => {
     const state = await stack.start();
     expect(state).toMatchObject({
       phase: "failed",
-      message: "The start was interrupted. Retry to continue.",
+      message: "Startup was interrupted. Try again to continue.",
     });
   });
 
@@ -1317,7 +1317,7 @@ describe("LocalStackController", () => {
       expect(await stack.start()).toMatchObject({
         phase: "failed",
         message:
-          "Docker has no free network address pools. Remove unused Docker networks or expand Docker’s address pools, then retry.",
+          "Docker has no free network address pools remaining. Remove unused Docker networks or extend its address pools, then try again.",
       });
       expect(phases).not.toContain("waiting-healthy");
       expect(calls.every((call) => call.args[0] === "compose" || call.args[0] === "info")).toBe(
@@ -1338,7 +1338,7 @@ describe("LocalStackController", () => {
     });
     const state = await stack.start();
     expect(state.phase).toBe("failed");
-    expect(state.message).toContain("did not answer");
+    expect(state.message).toContain("did not respond");
     expect(probes).toBeGreaterThan(1);
   });
 
@@ -1386,7 +1386,7 @@ describe("LocalStackController", () => {
     const state = await stack.stop();
     expect(state).toMatchObject({
       phase: "failed",
-      message: expect.stringContaining("Could not stop"),
+      message: expect.stringContaining("could not be stopped"),
     });
     expect(calls.at(-1)?.args.slice(7)).not.toEqual(["stop"]);
   });
@@ -1402,7 +1402,7 @@ describe("LocalStackController", () => {
     const state = await stack.stop();
     expect(state).toMatchObject({
       phase: "failed",
-      message: "Could not stop the local stack. Check that Docker is running, then try again.",
+      message: "The local services could not be stopped. Confirm that Docker is running, then try again.",
       imageTag: "v1.2.3",
     });
     expect(state.message).not.toContain("/Users/me");
@@ -1457,7 +1457,7 @@ describe("LocalStackController", () => {
     expect(stack.start()).toBe(second);
     stopGate.resolve();
     await stopping;
-    expect((await first).message).toBe("The start was interrupted. Retry to continue.");
+    expect((await first).message).toBe("Startup was interrupted. Try again to continue.");
     expect((await second).phase).toBe("ready");
     const order = calls.map((call) => call.args[7] ?? call.args[0]);
     expect(order.indexOf("stop")).toBeLessThan(order.lastIndexOf("up"));
@@ -1497,7 +1497,7 @@ describe("LocalStackController", () => {
     await probeStarted.promise;
     const stopped = await stack.stop();
     expect(stopped).toEqual(initialStackState("v1.2.3"));
-    expect((await started).message).toBe("The start was interrupted. Retry to continue.");
+    expect((await started).message).toBe("Startup was interrupted. Try again to continue.");
   });
 
   it("surfaces a broken resource bundle instead of hanging", async () => {
@@ -1507,7 +1507,7 @@ describe("LocalStackController", () => {
     const state = await stack.start();
     expect(state).toMatchObject({
       phase: "failed",
-      message: "Could not prepare the local stack. Retry.",
+      message: "The local services could not be prepared. Please try again.",
     });
     // copyFile/readFile ENOENT must not leak absolute paths into user-facing state.
     expect(state.message).not.toContain(resourceDir);

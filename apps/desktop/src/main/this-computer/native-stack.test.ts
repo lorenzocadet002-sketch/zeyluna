@@ -173,7 +173,7 @@ function harness(
     localWebUrl: "http://127.0.0.1:5173",
     imageTag: "v1.0.0",
     serverBundle: { version: "1.0.0", file: "/bundle.tar.xz" },
-    nodeBinary: "/Applications/Rakazo.app/Contents/MacOS/Rakazo",
+    nodeBinary: "/Applications/Zeyluna.app/Contents/MacOS/Zeyluna",
     env: { HOME: "/Users/someone", OPENAI_API_KEY: "from-the-shell" },
     uid: 501,
     run,
@@ -583,7 +583,7 @@ describe("NativeStackController", () => {
     });
     const state = await controller.start();
     expect(state.message).toBe(
-      "Your Rakazo data is in a different computer runtime. Quit the one running, then retry.",
+      "Your Zeyluna data is held by a different computer runtime. Quit the one currently running, then try again.",
     );
     expect(other.commands().filter((command) => /create/.test(command))).toEqual([]);
 
@@ -616,7 +616,7 @@ describe("NativeStackController", () => {
     expect(resolved).toEqual([true]);
     expect(state.phase).toBe("failed");
     expect(state.message).toBe(
-      "Your Rakazo data is in a different computer runtime. Quit the one running, then retry.",
+      "Your Zeyluna data is held by a different computer runtime. Quit the one currently running, then try again.",
     );
     expect(commands()).not.toContain("create --name");
   });
@@ -669,7 +669,7 @@ describe("NativeStackController", () => {
     const state = await controller.start();
     order.push("start failed");
     expect(state.message).toBe(
-      "Downloading Rakazo failed. Check the internet connection, then retry.",
+      "Zeyluna could not be downloaded. Check the internet connection, then try again.",
     );
     expect(order).toEqual(["runtime stopped", "start failed"]);
   });
@@ -757,7 +757,7 @@ describe("NativeStackController", () => {
     const state = await controller.start();
     expect(state.phase).toBe("failed");
     expect(state.message).toBe(
-      "Rakazo services did not start. Check the output below, then retry.",
+      "The Zeyluna services did not start. Review the output below, then try again.",
     );
     expect(controller.hasProcesses()).toBe(false);
   });
@@ -774,7 +774,7 @@ describe("NativeStackController", () => {
     const state = await controller.start();
     expect(state.phase).toBe("failed");
     expect(state.message).toBe(
-      "Rakazo services did not start. Check the output below, then retry.",
+      "The Zeyluna services did not start. Review the output below, then try again.",
     );
     expect(state.output).toContain("postgres exited");
     expect(controller.hasProcesses()).toBe(false);
@@ -793,7 +793,7 @@ describe("NativeStackController", () => {
     const state = await controller.start();
     expect(state.phase).toBe("failed");
     expect(state.message).toBe(
-      "Downloading Rakazo failed. Check the internet connection, then retry.",
+      "Zeyluna could not be downloaded. Check the internet connection, then try again.",
     );
     expect(state.output).toContain("Pulling the database image exited with code 1");
     expect(children).toEqual([]);
@@ -829,7 +829,7 @@ describe("NativeStackController", () => {
     const state = await new NativeStackController(deps).start();
     expect(state.phase).toBe("failed");
     expect(state.message).toBe(
-      "Rakazo services did not start. Check the output below, then retry.",
+      "The Zeyluna services did not start. Review the output below, then try again.",
     );
     expect(state.output).toContain("Postgres did not answer on 127.0.0.1:40000: read ECONNRESET");
     expect(runs.some((call) => call.args[0]?.endsWith("migrate-database.js"))).toBe(false);
@@ -879,7 +879,7 @@ describe("NativeStackController", () => {
     const failed = await first.start();
     expect(failed.phase).toBe("failed");
     expect(failed.message).toBe(
-      "Could not move your data from Docker. Check the output below, then retry.",
+      "Your data could not be transferred from Docker. Review the output below, then try again.",
     );
     expect(first.hasProcesses()).toBe(false);
 

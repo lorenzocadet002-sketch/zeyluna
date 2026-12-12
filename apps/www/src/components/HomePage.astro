@@ -1,8 +1,6 @@
 ---
-import { ANDROID_APP_STORE_URL } from "@rakazo/contracts/client-build";
 import Button from "./Button.astro";
 import Footer from "./Footer.astro";
-import ProductHuntBadge from "./ProductHuntBadge.astro";
 import GetStartedActions from "./GetStartedActions.astro";
 import Header from "./Header.astro";
 import { LandingBotAvatar } from "./LandingBotAvatar";
@@ -53,7 +51,6 @@ import { homeStructuredData } from "../structured-data";
 import {
   APP_URL,
   GITHUB_URL,
-  IOS_APP_URL,
   SETUP_PROMPT_URL,
   SITE_URL,
 } from "../site";
@@ -70,7 +67,7 @@ const availableLanguages = LOCALES.map((supportedLocale) =>
 );
 const homeHref = localeHomePath(locale);
 const starsLabel = await githubStarsLabel();
-const setupAgentPrompt = `Set up Rakazo for me. Follow the setup prompt at ${SETUP_PROMPT_URL}`;
+const setupAgentPrompt = `Set up Zeyluna for me. Follow the setup prompt at ${SETUP_PROMPT_URL}`;
 const desktopPlatforms = DESKTOP_PLATFORMS;
 const PLATFORM_NAMES = { mac: "macOS", windows: "Windows", linux: "Linux" } as const;
 // Official mark colors; the rest are black marks and follow the ink color.
@@ -154,7 +151,6 @@ const structuredData = homeStructuredData({
       </script>
 
       <section class="hero">
-        <ProductHuntBadge class="hero__badge" />
         <h1>{copy.hero.heading}</h1>
         <p class="lead">
           {copy.hero.lead}
@@ -356,14 +352,6 @@ const structuredData = homeStructuredData({
                   <svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" /><path d="M10.5 5.5h3" /></svg>
                 </span>
                 <h3>{copy.platforms.mobile}</h3>
-                <div class="platform-row__links platform-row__badges" lang="en">
-                  <a href={IOS_APP_URL}>
-                    <img src="/graphics/badges/app-store.svg" width="120" height="40" alt="Download on the App Store" loading="lazy" />
-                  </a>
-                  <a href={ANDROID_APP_STORE_URL}>
-                    <img src="/graphics/badges/google-play.png" width="134" height="40" alt="Get it on Google Play" loading="lazy" />
-                  </a>
-                </div>
               </li>
             </ul>
           </div>

@@ -1,27 +1,24 @@
-# Rakazo
+# Zeyluna
 
-[![GitHub stars](https://img.shields.io/github/stars/elie222/rakazo?labelColor=black&style=for-the-badge&color=2563EB)](https://github.com/elie222/rakazo/stargazers)
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?labelColor=black&style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/RWwKa2Sn7h)
-[![Download on the App Store](https://img.shields.io/badge/App%20Store-Download%20for%20iPhone-black?labelColor=black&style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/app/rakazo/id6801531099)
-[![Get Android on Google Play](https://img.shields.io/badge/Google%20Play-Get%20the%20app-black?labelColor=black&style=for-the-badge&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.rakazo.app)
+[![GitHub stars](https://img.shields.io/github/stars/lorenzocadet002-sketch/zeyluna?labelColor=black&style=for-the-badge&color=2563EB)](https://github.com/lorenzocadet002-sketch/zeyluna/stargazers)
 
-![Rakazo — AI teammates you actually own](./docs/readme-hero.png)
+![Zeyluna — AI teammates you actually own](./docs/readme-hero.png)
 
-Rakazo เป็น AI agent โอเพนซอร์สสำหรับ bot ที่ทำงานต่อเนื่องและผู้ช่วยที่ self-host บนเครื่องคุณ มีบนเว็บ เดสก์ท็อป Electron และมือถือ นำโมเดลและ computer provider มาเองหรือรันทั้งสแต็ก local ได้
+Zeyluna เป็น AI agent โอเพนซอร์สสำหรับ bot ที่ทำงานต่อเนื่องและผู้ช่วยที่ self-host บนเครื่องคุณ มีบนเว็บ เดสก์ท็อป Electron และมือถือ นำโมเดลและ computer provider มาเองหรือรันทั้งสแต็ก local ได้
 
-รายละเอียดเพิ่มที่ [rakazo.com](https://rakazo.com)
+รายละเอียดเพิ่มที่ [Zeyluna](https://github.com/lorenzocadet002-sketch/zeyluna)
 
 ## เริ่มเร็ว (published images)
 
 ต้องมี Docker Engine, Compose plugin, curl และ OpenSSL ไม่ต้อง clone หรือติดตั้ง Node
 
 ```bash
-mkdir -p rakazo && cd rakazo &&
-curl -fsSLO https://raw.githubusercontent.com/elie222/rakazo/main/infra/compose/install-images.sh &&
+mkdir -p zeyluna && cd zeyluna &&
+curl -fsSLO https://raw.githubusercontent.com/lorenzocadet002-sketch/zeyluna/main/infra/compose/install-images.sh &&
 bash install-images.sh
 ```
 
-สคริปต์ดาวน์โหลด Compose สร้าง `.env` พร้อม secret แบบสุ่ม แล้วสตาร์ท Rakazo รันซ้ำจะเก็บ `.env` เดิมไว้
+สคริปต์ดาวน์โหลด Compose สร้าง `.env` พร้อม secret แบบสุ่ม แล้วสตาร์ท Zeyluna รันซ้ำจะเก็บ `.env` เดิมไว้
 
 เปิด [http://127.0.0.1:5173](http://127.0.0.1:5173) สมัครบัญชี แล้วเชื่อมโมเดล Docker computers เปิดอยู่ตามค่าเริ่มต้น
 
@@ -62,4 +59,4 @@ bash install-images.sh
 - [คอมพิวเตอร์ของ bot](./docs/th-TH/computer.md)
 - [ความจำ](./docs/th-TH/memory.md)
 
-คำถามและไอเดียพูดคุยได้ใน [ชุมชน Discord ของ Rakazo](https://discord.gg/RWwKa2Sn7h)
+คำถามและไอเดียพูดคุยได้ใน [GitHub Issues](https://github.com/lorenzocadet002-sketch/zeyluna/issues)

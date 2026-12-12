@@ -11946,7 +11946,7 @@ msgstr "Usage balance for Zeyluna"
 
 #: apps/mobile/lib/billing/self-hosted-support.ts
 msgid "Rakazo is free to self-host. If you'd like to support it, subscribers can email support@rakazo.com for help."
-msgstr "Zeyluna can be self-hosted at no cost. Subscribers who wish to support it may contact support@rakazo.com for assistance."
+msgstr "Zeyluna can be self-hosted at no cost. Subscribers who wish to support it may contact https://github.com/lorenzocadet002-sketch/zeyluna/issues for assistance."
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "rakazo-shared and IDs starting with bot- are reserved for Rakazo."

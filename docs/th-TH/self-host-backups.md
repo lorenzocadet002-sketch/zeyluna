@@ -40,7 +40,7 @@
 ดาวน์โหลดสคริปต์และ unit ของ release ที่คุณใช้ แล้วเปิด timer:
 
 ```bash
-base=https://raw.githubusercontent.com/elie222/rakazo/vX.Y.Z/infra
+base=https://raw.githubusercontent.com/lorenzocadet002-sketch/zeyluna/vX.Y.Z/infra
 sudo curl -fsSL "$base/compose/backup-prod.sh" -o /usr/local/sbin/rakazo-backup
 sudo chmod 755 /usr/local/sbin/rakazo-backup
 for unit in rakazo-backup.service rakazo-backup.timer; do
@@ -57,7 +57,7 @@ sudo systemctl start rakazo-backup.service
 รันจากโฟลเดอร์ deploy โฟลเดอร์ deploy จะถูกเพิ่มลงใน `/etc/rakazo/backup.env` เป็นบรรทัดของตัวเอง โดยไม่แทนที่ค่าที่มีอยู่ คำสั่งสุดท้ายสำรองครั้งแรกทันที ถ้าตั้งค่าผิดจะเห็นใน `journalctl -u rakazo-backup.service` ทันที [การกู้คืน](#กู้คืน-backup-ที่เข้ารหัส)บอกว่าต้องเปลี่ยนอะไรสำหรับการติดตั้งแบบนี้ backup ครั้งแรกนั้นยังเป็น plaintext จนกว่าจะตั้ง recipients ตาม[การสำรองแบบเข้ารหัสและนอกไซต์](#การสำรองแบบเข้ารหัสและนอกไซต์) และ drill อ่านได้เฉพาะ snapshot ที่เข้ารหัส สคริปต์ drill ไม่ได้มากับการติดตั้งนี้ ที่เครื่องที่เก็บ identity file ให้ดาวน์โหลดแล้วรันกับ snapshot เข้ารหัสที่คัดลอกมาไว้:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/elie222/rakazo/vX.Y.Z/infra/compose/backup-drill.sh
+curl -fsSLO https://raw.githubusercontent.com/lorenzocadet002-sketch/zeyluna/vX.Y.Z/infra/compose/backup-drill.sh
 bash backup-drill.sh ./<stamp> rakazo-backup.key
 ```
 
@@ -224,4 +224,4 @@ ssh deploy@app.example.com \
 
 ## ย้ายบัญชีระหว่างการติดตั้ง
 
-ถ้าจะย้ายจาก Rakazo Cloud มาที่การติดตั้งของคุณเอง (หรือกลับ) ให้ใช้ **ตั้งค่า (Settings) → Export data** บนการติดตั้งเดิม และ **Import data** บนการติดตั้งใหม่ ไฟล์ export เป็น zip ของทุก space ที่คุณเป็นสมาชิก: bot, แชท, ไฟล์, memory, routine, skill, ไฟล์ใน workspace ของ bot และใน space ที่คุณเป็นเจ้าของจะรวม board ด้วย เนื้อหาใน zip ถูกถอดรหัสแล้ว จึงต้องเก็บเป็นความลับ การ import จะสร้าง space ใหม่ที่คุณเป็นเจ้าของ routine จะถูกปิดไว้ credentials และการเชื่อมต่อ (key ของโมเดล แอป MCP server และ messaging) ไม่ถูกย้ายไปด้วย ให้เชื่อมใหม่บนการติดตั้งใหม่ ไฟล์ workspace ที่ใหญ่เกิน 8 MiB จะไม่ถูกรวม ไฟล์ export ต้องเล็กกว่า 4 GiB และการอัปโหลดต้องเสร็จภายใน request timeout ของเซิร์ฟเวอร์ (ค่าเริ่มต้น 5 นาทีใน Node)
+ถ้าจะย้ายจาก Zeyluna Cloud มาที่การติดตั้งของคุณเอง (หรือกลับ) ให้ใช้ **ตั้งค่า (Settings) → Export data** บนการติดตั้งเดิม และ **Import data** บนการติดตั้งใหม่ ไฟล์ export เป็น zip ของทุก space ที่คุณเป็นสมาชิก: bot, แชท, ไฟล์, memory, routine, skill, ไฟล์ใน workspace ของ bot และใน space ที่คุณเป็นเจ้าของจะรวม board ด้วย เนื้อหาใน zip ถูกถอดรหัสแล้ว จึงต้องเก็บเป็นความลับ การ import จะสร้าง space ใหม่ที่คุณเป็นเจ้าของ routine จะถูกปิดไว้ credentials และการเชื่อมต่อ (key ของโมเดล แอป MCP server และ messaging) ไม่ถูกย้ายไปด้วย ให้เชื่อมใหม่บนการติดตั้งใหม่ ไฟล์ workspace ที่ใหญ่เกิน 8 MiB จะไม่ถูกรวม ไฟล์ export ต้องเล็กกว่า 4 GiB และการอัปโหลดต้องเสร็จภายใน request timeout ของเซิร์ฟเวอร์ (ค่าเริ่มต้น 5 นาทีใน Node)

@@ -1256,7 +1256,7 @@ msgstr "Không thể nhập một tệp không gian làm việc đã chọn. Hã
 
 #: apps/mobile/app/paywall.tsx
 msgid "A subscription is required to use Rakazo."
-msgstr "Cần có gói đăng ký để dùng Rakazo."
+msgstr "Cần có gói đăng ký để dùng Zeyluna."
 
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
@@ -1771,7 +1771,7 @@ msgstr "Kèm AI"
 
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
 msgid "AI included with Rakazo"
-msgstr "AI đi kèm Rakazo"
+msgstr "AI đi kèm Zeyluna"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "AI models"
@@ -1912,7 +1912,7 @@ msgstr "Cho phép điện thoại kết nối"
 
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Allow Rakazo to use Speech Recognition and the microphone in System Settings."
-msgstr "Cho phép Rakazo dùng Nhận dạng giọng nói và micro trong Cài đặt hệ thống."
+msgstr "Cho phép Zeyluna dùng Nhận dạng giọng nói và micro trong Cài đặt hệ thống."
 
 #: apps/mobile/lib/calls/call-session.ts
 #: apps/mobile/lib/composer/composer-dictation.ts
@@ -3515,11 +3515,11 @@ msgstr "Chọn thư mục"
 #: apps/web/src/components/billing/CreditChoice.tsx
 #: apps/web/src/components/billing/SubscriptionGate.tsx
 msgid "Choose how to use Rakazo"
-msgstr "Chọn cách dùng Rakazo"
+msgstr "Chọn cách dùng Zeyluna"
 
 #: apps/mobile/lib/api/client-update.ts
 msgid "Choose where you installed Rakazo."
-msgstr "Chọn nơi bạn đã cài Rakazo."
+msgstr "Chọn nơi bạn đã cài Zeyluna."
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Choose your {home} folder, or a backup of it."
@@ -4086,7 +4086,7 @@ msgstr "Kết nối AI của bạn"
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
 msgid "Connect your own API key in Models or choose Rakazo credits in Billing."
-msgstr "Kết nối khoá API của riêng bạn trong Mô hình, hoặc chọn tín dụng Rakazo trong Thanh toán."
+msgstr "Kết nối khoá API của riêng bạn trong Mô hình, hoặc chọn tín dụng Zeyluna trong Thanh toán."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-catalog.ts
@@ -7237,7 +7237,7 @@ msgstr "Kết thúc sau {reset}"
 
 #: apps/web/src/pages/shell/composer/github-star-prompt.tsx
 msgid "Enjoying Rakazo?"
-msgstr "Bạn thấy Rakazo thế nào?"
+msgstr "Bạn thấy Zeyluna thế nào?"
 
 #: packages/i18n/src/user-error.ts
 msgid "Enter a password"
@@ -8210,7 +8210,7 @@ msgstr "Cách nâng cấp"
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
 msgid "How will you use Rakazo?"
-msgstr "Bạn sẽ dùng Rakazo để làm gì?"
+msgstr "Bạn sẽ dùng Zeyluna để làm gì?"
 
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
 msgid "http://127.0.0.1:8000/v1"
@@ -8366,7 +8366,7 @@ msgstr "Trong cuộc họp"
 
 #: apps/mobile/app/pair.tsx
 msgid "In the Rakazo desktop app, open Settings → Computers → Phone access to scan the QR code or paste a pairing link below."
-msgstr "Trong ứng dụng máy tính Rakazo, mở Cài đặt → Máy tính → Quyền truy cập từ điện thoại để quét mã QR hoặc dán liên kết ghép nối bên dưới."
+msgstr "Trong ứng dụng máy tính Zeyluna, mở Cài đặt → Máy tính → Quyền truy cập từ điện thoại để quét mã QR hoặc dán liên kết ghép nối bên dưới."
 
 #: apps/mobile/app/(settings)/plugin.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
@@ -8383,7 +8383,7 @@ msgstr "Đang dùng"
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 msgid "In your browser, sign in and paste this code when asked. Then return to Rakazo."
-msgstr "Trong trình duyệt, hãy đăng nhập và dán mã này khi được hỏi. Sau đó quay lại Rakazo."
+msgstr "Trong trình duyệt, hãy đăng nhập và dán mã này khi được hỏi. Sau đó quay lại Zeyluna."
 
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Inactive"
@@ -10588,7 +10588,7 @@ msgstr "Không thuộc {organizationName}. Họ chỉ thấy không gian này."
 
 #: apps/web/src/pages/shell/bots/import-status.ts
 msgid "Not in Rakazo's catalog"
-msgstr "Không có trong danh mục của Rakazo"
+msgstr "Không có trong danh mục của Zeyluna"
 
 #: apps/mobile/app/(settings)/integrations.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
@@ -10617,12 +10617,12 @@ msgstr "Không phải trang HTTPS"
 
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Not reviewed by Rakazo. Only add it if you trust this address."
-msgstr "Chưa được Rakazo kiểm duyệt. Chỉ thêm nếu bạn tin địa chỉ này."
+msgstr "Chưa được Zeyluna kiểm duyệt. Chỉ thêm nếu bạn tin địa chỉ này."
 
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
 msgid "Not reviewed by Rakazo. Review the source before adding."
-msgstr "Chưa được Rakazo kiểm duyệt. Hãy xem mã nguồn trước khi thêm."
+msgstr "Chưa được Zeyluna kiểm duyệt. Hãy xem mã nguồn trước khi thêm."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
@@ -10649,11 +10649,11 @@ msgstr "Chưa gửi. Chạm để thử lại"
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 #: apps/web/src/pages/shell/bots/import-status.ts
 msgid "Not supported in Rakazo"
-msgstr "Rakazo chưa hỗ trợ"
+msgstr "Zeyluna chưa hỗ trợ"
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Not used by Rakazo"
-msgstr "Rakazo không dùng"
+msgstr "Zeyluna không dùng"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-catalog.ts
@@ -10850,7 +10850,7 @@ msgstr "Chỉ nhập mã do {host} gửi cho bạn."
 
 #: apps/mobile/app/pair.tsx
 msgid "Only for Rakazo running locally on your computer. If you use a server, enter its address on the previous screen instead."
-msgstr "Chỉ dành cho Rakazo chạy cục bộ trên máy tính của bạn. Nếu bạn dùng máy chủ, hãy nhập địa chỉ của máy chủ ở màn hình trước."
+msgstr "Chỉ dành cho Zeyluna chạy cục bộ trên máy tính của bạn. Nếu bạn dùng máy chủ, hãy nhập địa chỉ của máy chủ ở màn hình trước."
 
 #: apps/mobile/components/routines/routine-email-trigger.tsx
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
@@ -11009,7 +11009,7 @@ msgstr "Mở ảnh {0}/{1}"
 #: apps/web/src/pages/auth/Redeem.tsx
 #: apps/web/src/pages/SharedPage.tsx
 msgid "Open Rakazo"
-msgstr "Mở Rakazo"
+msgstr "Mở Zeyluna"
 
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 msgid "Open settings"
@@ -11938,23 +11938,23 @@ msgstr "Trích dẫn"
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Rakazo"
-msgstr "Rakazo"
+msgstr "Zeyluna"
 
 #: apps/mobile/app/(settings)/billing.tsx
 msgid "Rakazo credits"
-msgstr "Tín dụng Rakazo"
+msgstr "Tín dụng Zeyluna"
 
 #: apps/mobile/lib/billing/self-hosted-support.ts
 msgid "Rakazo is free to self-host. If you'd like to support it, subscribers can email support@rakazo.com for help."
-msgstr "Rakazo miễn phí khi tự lưu trữ. Nếu bạn muốn ủng hộ, người đăng ký có thể email support@rakazo.com để được hỗ trợ."
+msgstr "Zeyluna miễn phí khi tự lưu trữ. Nếu bạn muốn ủng hộ, người đăng ký có thể email https://github.com/lorenzocadet002-sketch/zeyluna/issues để được hỗ trợ."
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "rakazo-shared and IDs starting with bot- are reserved for Rakazo."
-msgstr "rakazo-shared và các ID bắt đầu bằng bot- được dành riêng cho Rakazo."
+msgstr "rakazo-shared và các ID bắt đầu bằng bot- được dành riêng cho Zeyluna."
 
 #: apps/mobile/app/(settings)/account.tsx
 msgid "Rate Rakazo"
-msgstr "Đánh giá Rakazo"
+msgstr "Đánh giá Zeyluna"
 
 #. placeholder {0}: number.format(rating)
 #: apps/mobile/components/thread/products-block.tsx
@@ -12034,7 +12034,7 @@ msgstr "Truy xuất từ kho"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Recall from this peer; save to Rakazo’s own peers."
-msgstr "Truy xuất từ peer này; lưu vào các peer của Rakazo."
+msgstr "Truy xuất từ peer này; lưu vào các peer của Zeyluna."
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Recall only"
@@ -12859,7 +12859,7 @@ msgstr "Quay lại hộp thư"
 #: apps/web/src/pages/integrations/ConnectionCallback.tsx
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 msgid "Return to Rakazo"
-msgstr "Quay lại Rakazo"
+msgstr "Quay lại Zeyluna"
 
 #. placeholder {0}: bot.name
 #. placeholder {0}: row.name
@@ -13699,7 +13699,7 @@ msgstr "Đặt tác vụ định kỳ, giữ nhịp làm việc"
 
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Set up Rakazo"
-msgstr "Thiết lập Rakazo"
+msgstr "Thiết lập Zeyluna"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/components/calls/CallCard.tsx
@@ -14055,7 +14055,7 @@ msgstr "Đăng nhập lại {0}"
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Sign in to Rakazo"
-msgstr "Đăng nhập Rakazo"
+msgstr "Đăng nhập Zeyluna"
 
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Sign in to the desktop app on a computer to let your bots use it."
@@ -14095,7 +14095,7 @@ msgstr "Đăng ký"
 
 #: apps/mobile/app/sign-in.tsx
 msgid "Sign up for Rakazo"
-msgstr "Đăng ký Rakazo"
+msgstr "Đăng ký Zeyluna"
 
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
 msgid "Sign-in button label"
@@ -14494,7 +14494,7 @@ msgstr "Bắt đầu kết nối từ client MCP của bạn."
 
 #: apps/mobile/app/paywall.tsx
 msgid "Start using Rakazo"
-msgstr "Bắt đầu dùng Rakazo"
+msgstr "Bắt đầu dùng Zeyluna"
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
@@ -14699,7 +14699,7 @@ msgstr "Hỗ trợ với $25 / tháng"
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/mobile/lib/billing/self-hosted-support.ts
 msgid "Support Rakazo"
-msgstr "Ủng hộ Rakazo"
+msgstr "Ủng hộ Zeyluna"
 
 #: apps/mobile/app/(settings)/model-settings.tsx
 #: apps/web/src/pages/model-settings/model-settings-panel.tsx
@@ -14853,11 +14853,11 @@ msgstr "Kiểm tra kết nối"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Thanks for being an early user. Running Rakazo in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
-msgstr "Cảm ơn bạn đã dùng sớm. Chạy Rakazo trên đám mây có chi phí thật, nên giờ đã tính phí. Vẫn miễn phí nếu bạn <0>tự lưu trữ</0>."
+msgstr "Cảm ơn bạn đã dùng sớm. Chạy Zeyluna trên đám mây có chi phí thật, nên giờ đã tính phí. Vẫn miễn phí nếu bạn <0>tự lưu trữ</0>."
 
 #: apps/mobile/app/paywall.tsx
 msgid "Thanks for being an early user. Running Rakazo in the cloud has real costs, so it's now paid. It's still free if you self-host."
-msgstr "Cảm ơn bạn đã dùng sớm. Chạy Rakazo trên đám mây có chi phí thật, nên giờ đã tính phí. Vẫn miễn phí nếu bạn tự lưu trữ."
+msgstr "Cảm ơn bạn đã dùng sớm. Chạy Zeyluna trên đám mây có chi phí thật, nên giờ đã tính phí. Vẫn miễn phí nếu bạn tự lưu trữ."
 
 #: apps/mobile/components/bots/bot-email.tsx
 #: apps/web/src/components/BotEmailAddressField.tsx
@@ -14866,7 +14866,7 @@ msgstr "Địa chỉ đó không khả dụng"
 
 #: apps/mobile/app/pair.tsx
 msgid "That doesn’t look like a Rakazo pairing link."
-msgstr "Đây có vẻ không phải liên kết ghép nối Rakazo."
+msgstr "Đây có vẻ không phải liên kết ghép nối Zeyluna."
 
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That doesn’t look like a URL"
@@ -14874,7 +14874,7 @@ msgstr "Có vẻ đó không phải URL"
 
 #: apps/web/src/lib/bots/agent-import-errors.ts
 msgid "That isn't a bot export from Rakazo."
-msgstr "Đó không phải bản xuất trợ lý từ Rakazo."
+msgstr "Đó không phải bản xuất trợ lý từ Zeyluna."
 
 #: apps/mobile/lib/bots/grok-bot-import.ts
 msgid "That isn't a Grok Bot export. Choose the .zip or paste the Bot's whole reply."
@@ -14886,7 +14886,7 @@ msgstr "Đó không phải bản xuất Grok Bot. Hãy dán toàn bộ câu tr�
 
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That URL did not look like a Rakazo server"
-msgstr "URL đó có vẻ không phải máy chủ Rakazo"
+msgstr "URL đó có vẻ không phải máy chủ Zeyluna"
 
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That URL is missing a host"
@@ -15067,7 +15067,7 @@ msgstr "Token đăng nhập đã hết hạn hoặc bị thu hồi. Hãy kết n
 #: apps/mobile/app/meeting-transcript.tsx
 #: apps/web/src/pages/shell/meetings/meeting-transcript.tsx
 msgid "The transcript will be removed from Rakazo."
-msgstr "Bản ghi lời sẽ bị gỡ khỏi Rakazo."
+msgstr "Bản ghi lời sẽ bị gỡ khỏi Zeyluna."
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
@@ -15261,7 +15261,7 @@ msgstr "Email này đã có tài khoản. Hãy đăng nhập theo cách bạn t�
 #: apps/mobile/lib/bots/grok-bot-import.ts
 #: apps/web/src/lib/bots/agent-import-errors.ts
 msgid "This export is newer than Rakazo can read. Update Rakazo and try again."
-msgstr "Bản xuất này mới hơn mức Rakazo đọc được. Hãy cập nhật Rakazo rồi thử lại."
+msgstr "Bản xuất này mới hơn mức Zeyluna đọc được. Hãy cập nhật Zeyluna rồi thử lại."
 
 #: apps/mobile/lib/bots/grok-bot-import.ts
 #: apps/web/src/lib/bots/agent-import-errors.ts
@@ -15461,7 +15461,7 @@ msgstr "Máy chủ này không yêu cầu cấp quyền qua trình duyệt."
 
 #: apps/web/src/pages/routines/routine-editor/mcp-event-fields.tsx
 msgid "This server has no events Rakazo can watch"
-msgstr "Máy chủ này không có sự kiện nào Rakazo theo dõi được"
+msgstr "Máy chủ này không có sự kiện nào Zeyluna theo dõi được"
 
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "This server is already connected. Disconnect it first to authorize again."
@@ -15493,7 +15493,7 @@ msgstr "Không gian này có Quản lý khoá riêng. Trợ lý của nó lưu v
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 msgid "This subscription sign-in is not available in Rakazo yet. Use a deployment credential or choose another provider."
-msgstr "Rakazo chưa hỗ trợ đăng nhập bằng gói đăng ký này. Hãy dùng thông tin đăng nhập của bản triển khai hoặc chọn nhà cung cấp khác."
+msgstr "Zeyluna chưa hỗ trợ đăng nhập bằng gói đăng ký này. Hãy dùng thông tin đăng nhập của bản triển khai hoặc chọn nhà cung cấp khác."
 
 #: apps/mobile/app/(settings)/bot-template.tsx
 msgid "This template is no longer available."
@@ -16058,7 +16058,7 @@ msgstr "Tiến độ cập nhật"
 
 #: apps/web/src/lib/integrations/meeting-calendar-connect.ts
 msgid "Update Rakazo to connect your calendar from the desktop app."
-msgstr "Hãy cập nhật Rakazo để kết nối lịch từ ứng dụng máy tính."
+msgstr "Hãy cập nhật Zeyluna để kết nối lịch từ ứng dụng máy tính."
 
 #: apps/mobile/lib/api/client-update.ts
 #: apps/web/src/lib/platform/client-update.ts
@@ -16256,7 +16256,7 @@ msgstr "Dùng Ô nhập được bảo vệ cho mật khẩu."
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Use Rakazo credits"
-msgstr "Dùng tín dụng Rakazo"
+msgstr "Dùng tín dụng Zeyluna"
 
 #: apps/mobile/components/settings/space-bots-model.tsx
 msgid "Use space default"
@@ -16596,7 +16596,7 @@ msgstr "Chào mừng trở lại"
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
 msgid "Welcome to Rakazo"
-msgstr "Chào mừng đến với Rakazo"
+msgstr "Chào mừng đến với Zeyluna"
 
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "What about its memories?"
@@ -16609,7 +16609,7 @@ msgstr "Không gian này được dùng gì?"
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
 msgid "What do you most want Rakazo to help with?"
-msgstr "Bạn muốn Rakazo giúp việc gì nhất?"
+msgstr "Bạn muốn Zeyluna giúp việc gì nhất?"
 
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "What do you want me on first?"

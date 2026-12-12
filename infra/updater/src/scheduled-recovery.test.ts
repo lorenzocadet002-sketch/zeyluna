@@ -11,8 +11,8 @@ import { resolveUpdaterConfig } from "./updater-logic.js";
 
 const older = "1".repeat(40);
 const newer = "2".repeat(40);
-const appImage = "ghcr.io/elie222/rakazo/app";
-const computerImage = "ghcr.io/elie222/rakazo/computer";
+const appImage = "ghcr.io/lorenzocadet002-sketch/zeyluna-app";
+const computerImage = "ghcr.io/lorenzocadet002-sketch/zeyluna-computer";
 const cachePrefix = `cached-${createHash("sha256").update("cache-test").digest("hex").slice(0, 16)}-`;
 const cachedOlder = `${cachePrefix}${"1".repeat(64)}`;
 const cachedNewer = `${cachePrefix}${"2".repeat(64)}`;

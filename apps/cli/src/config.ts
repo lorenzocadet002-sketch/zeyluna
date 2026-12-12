@@ -9,7 +9,7 @@ export function configPath(env: NodeJS.ProcessEnv = process.env): string {
   return path.join(base, "rakazo", "config.json");
 }
 
-/** The server and key to use: environment first, then what `rakazo login` saved. */
+/** The server and key to use: environment first, then what `zeyluna login` saved. */
 export async function loadConfig(env: NodeJS.ProcessEnv = process.env): Promise<CliConfig | null> {
   const fromEnv = (url: string, key: string) => ({ url: url.replace(/\/+$/, ""), key });
   // The environment alone is enough; a broken saved file must not stand in its way.

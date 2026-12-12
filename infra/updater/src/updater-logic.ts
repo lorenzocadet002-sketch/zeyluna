@@ -8,7 +8,6 @@ import {
   isValidImageTag,
   OFFICIAL_SERVER_IMAGE,
   PREVIOUS_IMAGE_TAG_ENV,
-  PUBLISHED_IMAGE_REPO,
   RECREATED_SERVICES,
   resolveComposeProjectName,
 } from "@rakazo/core";
@@ -16,7 +15,7 @@ import { resolveUpdaterToken } from "@rakazo/core/node/secrets-guard";
 
 export const APPLICATION_IMAGE_ENV = "RAKAZO_IMAGE";
 export const COMPUTER_IMAGE_ENV = "RAKAZO_COMPUTER_IMAGE";
-export const OFFICIAL_COMPUTER_IMAGE = `ghcr.io/${PUBLISHED_IMAGE_REPO}/computer`;
+export const OFFICIAL_COMPUTER_IMAGE = "ghcr.io/lorenzocadet002-sketch/zeyluna-computer";
 export const DEFAULT_UPDATER_PORT = 7092;
 export const DEFAULT_COMPOSE_FILE = "infra/compose/docker-compose.prod.yml";
 /** Compose's own convention for a multi-file list, matching COMPOSE_FILE. */

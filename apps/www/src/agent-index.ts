@@ -12,11 +12,11 @@ const AGENT_INSTRUCTIONS_INTRO = `# Zeyluna
 
 ## Canonical resources
 
-- [AI Catalog](https://rakazo.com/.well-known/ai-catalog.json): machine-readable index of the public agent resources.
-- [Website](https://rakazo.com/): product overview, supported models, and common questions.
-- [Website Markdown](https://rakazo.com/index.md): the English product overview as Markdown.
-- [Docs](https://rakazo.com/docs/): getting started, using Zeyluna, and self-hosting. Each page has a Markdown version.
-- [Source](https://github.com/elie222/rakazo)
+- [AI Catalog](${SITE_URL}/.well-known/ai-catalog.json): machine-readable index of the public agent resources.
+- [Website](${SITE_URL}/): product overview, supported models, and common questions.
+- [Website Markdown](${SITE_URL}/index.md): the English product overview as Markdown.
+- [Docs](${SITE_URL}/docs/): getting started, using Zeyluna, and self-hosting. Each page has a Markdown version.
+- [Source](https://github.com/lorenzocadet002-sketch/zeyluna)
 `;
 
 function markdownPath(path: string): string {

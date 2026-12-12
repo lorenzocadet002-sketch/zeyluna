@@ -48,7 +48,7 @@ if [[ -z "${RAKAZO_DEPLOY_IMAGE+set}" ]]; then
   origin_url="$(git config --get remote.origin.url || true)"
   if [[ "${origin_url}" =~ github\.com[:/]([^/]+/[^/]+)$ ]]; then
     repository="$(tr '[:upper:]' '[:lower:]' <<<"${BASH_REMATCH[1]%.git}")"
-    RAKAZO_DEPLOY_IMAGE="ghcr.io/${repository}/app"
+    RAKAZO_DEPLOY_IMAGE="ghcr.io/${repository%%/*}/zeyluna-app"
   fi
 fi
 # The last value .env gives NAME, read as Compose reads it: without surrounding quotes, a trailing
@@ -94,7 +94,7 @@ healthy() {
 }
 
 # The image the api, web and worker share, as Compose resolves it from .env (by default
-# ghcr.io/<owner>/<repo>/app:local). A pulled image is tagged as it, so hand-run Compose commands
+# ghcr.io/<owner>/zeyluna-app:local). A pulled image is tagged as it, so hand-run Compose commands
 # and backups keep using whatever the deploy started.
 compose_app_image() {
   compose 1m config | awk '

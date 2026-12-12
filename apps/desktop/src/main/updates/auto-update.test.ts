@@ -64,7 +64,7 @@ describe("updaterSupport", () => {
   it("starts unsupported builds in a state that explains itself", () => {
     const state = initialUpdateState({ packaged: false, version: "0.1.0" });
     expect(state).toMatchObject({ phase: "unsupported", currentVersion: "0.1.0" });
-    expect(state.message).toContain("installed build");
+    expect(state.message).toContain("installed version");
   });
 });
 
@@ -132,7 +132,7 @@ describe("classifyUpdaterFailure", () => {
       classifyUpdaterFailure(
         new Error("Cannot update while running on a read-only volume. The application is on a…"),
       ),
-    ).toEqual({ kind: "read-only", message: "Move Rakazo to Applications to install updates." });
+    ).toEqual({ kind: "read-only", message: "Move Zeyluna to the Applications folder to install updates." });
     for (const message of [
       "ditto: /private/update/Rakazo.app/x.js.map: No space left on device\nditto: Couldn't read pkzip signature.",
       "未能完成该操作。设备上无剩余空间: 设备上无剩余空间",
@@ -140,7 +140,7 @@ describe("classifyUpdaterFailure", () => {
     ]) {
       expect(classifyUpdaterFailure(new Error(message)), message).toEqual({
         kind: "disk-full",
-        message: "Free up disk space to install updates.",
+        message: "Free up disk space before installing updates.",
       });
     }
   });
@@ -149,7 +149,7 @@ describe("classifyUpdaterFailure", () => {
     const failure = classifyUpdaterFailure(new Error("disk full at /Users/example/private"));
     expect(failure).toEqual({
       kind: "other",
-      message: "The update could not be completed. Try again later.",
+      message: "The update could not be completed. Please try again later.",
     });
   });
 });
@@ -216,7 +216,7 @@ describe("reduceUpdateState", () => {
       { type: "failed", error: new Error("HttpError: 404 Not Found"), userInitiated: false },
     ]);
     expect(state.phase).toBe("unsupported");
-    expect(state.message).toContain("No desktop releases");
+    expect(state.message).toContain("No desktop release is available");
     expect(reduceUpdateState(state, { type: "check-start" }, NOW)).toBe(state);
     expect(shouldCheck(state, 10_000_000, 0)).toBe(false);
   });
@@ -242,7 +242,7 @@ describe("reduceUpdateState", () => {
     expect(failed).toMatchObject({
       phase: "ready",
       availableVersion: "0.2.0",
-      message: "The update could not be completed. Try again later.",
+      message: "The update could not be completed. Please try again later.",
     });
   });
 
@@ -259,7 +259,7 @@ describe("reduceUpdateState", () => {
     const offline = new Error("getaddrinfo ENOTFOUND github.com");
     expect(apply([{ type: "failed", error: offline, userInitiated: false }]).message).toBeNull();
     expect(apply([{ type: "failed", error: offline, userInitiated: true }]).message).toContain(
-      "Could not reach",
+      "could not be reached",
     );
   });
 
@@ -269,7 +269,7 @@ describe("reduceUpdateState", () => {
       apply([{ type: "check-start" }, { type: "failed", error: readOnly, userInitiated: false }]),
     ).toMatchObject({
       phase: "unsupported",
-      message: "Move Rakazo to Applications to install updates.",
+      message: "Move Zeyluna to the Applications folder to install updates.",
     });
   });
 
@@ -277,7 +277,7 @@ describe("reduceUpdateState", () => {
     const state = apply([{ type: "failed", error: new Error("disk full"), userInitiated: false }]);
     expect(state).toMatchObject({
       phase: "error",
-      message: "The update could not be completed. Try again later.",
+      message: "The update could not be completed. Please try again later.",
     });
   });
 });
@@ -507,7 +507,7 @@ describe("DesktopUpdateController", () => {
       expect(await controller.check(false)).toMatchObject({ phase: "idle", message: null });
       expect(await controller.check(true)).toMatchObject({
         phase: "idle",
-        message: "Could not reach the update server.",
+        message: "The update server could not be reached.",
         checkedAt: NOW,
       });
       expect(await controller.check(false)).toMatchObject({ phase: "idle", message: null });
@@ -522,7 +522,7 @@ describe("DesktopUpdateController", () => {
   );
 
   it.each([
-    ["manual", true, "Could not reach the update server."],
+    ["manual", true, "The update server could not be reached."],
     ["background", false, null],
   ] as const)(
     "handles a %s offline check only once when the updater both emits and rejects",
@@ -559,11 +559,11 @@ describe("DesktopUpdateController", () => {
       now += MIN_CHECK_INTERVAL_MS;
       expect(await controller.check(true)).toMatchObject({
         phase: "idle",
-        message: "Could not reach the update server.",
+        message: "The update server could not be reached.",
       });
       expect(changes).toEqual([
         ["checking", null],
-        ["idle", "Could not reach the update server."],
+        ["idle", "The update server could not be reached."],
       ]);
       expect(fake.updater.checkForUpdates).toHaveBeenCalledTimes(2);
     },
@@ -604,7 +604,7 @@ describe("DesktopUpdateController", () => {
       expect(fake.updater.checkForUpdates).toHaveBeenCalledTimes(1);
       expect(controller.state()).toMatchObject({
         phase: "idle",
-        message: "Could not reach the update server.",
+        message: "The update server could not be reached.",
       });
     },
   );
@@ -649,11 +649,11 @@ describe("DesktopUpdateController", () => {
     const state = await controller.install();
     expect(state).toMatchObject({
       phase: "ready",
-      message: "The update could not be completed. Try again later.",
+      message: "The update could not be completed. Please try again later.",
     });
     expect(await controller.install()).toMatchObject({
       phase: "ready",
-      message: "The update could not be completed. Try again later.",
+      message: "The update could not be completed. Please try again later.",
     });
     vi.mocked(fake.updater.quitAndInstall).mockImplementation(() => undefined);
     expect(await controller.install()).toMatchObject({ phase: "ready", message: null });
@@ -689,7 +689,7 @@ describe("DesktopUpdateController", () => {
     expect(controller.state()).toMatchObject({
       phase: "ready",
       availableVersion: "0.2.0",
-      message: "The update could not be completed. Try again later.",
+      message: "The update could not be completed. Please try again later.",
     });
     expect(onInstallFailure).toHaveBeenCalledTimes(1);
 
