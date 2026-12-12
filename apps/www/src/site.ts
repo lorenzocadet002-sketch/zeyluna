@@ -1,10 +1,10 @@
-export const SITE_NAME = "Zeyluna";
+export const SITE_NAME = "Zeyluna AI";
 export const GITHUB_URL = "https://github.com/lorenzocadet002-sketch/zeyluna";
 // No Zeyluna domain yet: the GitHub repository is the canonical base for site
 // and app links until one exists. Point these at the real origins then.
 export const SITE_URL = GITHUB_URL;
 export const SITE_DESCRIPTION =
-  "Zeyluna is an open-source platform for AI agents that run on your own computer. Assign each agent a defined role: it works in its own environment, retains what it learns, and operates with the model you select. Your data stays with you.";
+  "Zeyluna AI is an open-source platform for agents that run on your own computer. Assign each agent a defined role: it works in its own environment, retains what it learns, and operates with the model you select. Your data stays with you.";
 
 export const APP_URL = GITHUB_URL;
 export const SUPPORT_URL = `${GITHUB_URL}/issues`;
