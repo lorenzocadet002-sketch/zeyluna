@@ -2,7 +2,7 @@
 
 ## Reporting vulnerabilities
 
-Report vulnerabilities privately through [GitHub Security Advisories](https://github.com/lorenzocadet002-sketch/zeyluna/security/advisories/new). Do not open public GitHub issues for security bugs.
+Report vulnerabilities privately by email to [security.zeylunaai@gmail.com](mailto:security.zeylunaai@gmail.com) or through [GitHub Security Advisories](https://github.com/lorenzocadet002-sketch/zeyluna/security/advisories/new). Do not open public GitHub issues for security bugs.
 
 Please include:
 
@@ -14,11 +14,12 @@ We will acknowledge your report and work on a fix. Please do not file a public i
 
 ## Other contact
 
-- General support: [GitHub issues](https://github.com/lorenzocadet002-sketch/zeyluna/issues)
+- General support: [support.zeylunaai@gmail.com](mailto:support.zeylunaai@gmail.com) or [GitHub issues](https://github.com/lorenzocadet002-sketch/zeyluna/issues)
+- General contact: [tt6338033@gmail.com](mailto:tt6338033@gmail.com)
 
 ## Scope
 
-This policy covers the Zeyluna self-hosted product in **this repository**.
+This policy covers the Zeyluna AI self-hosted product in **this repository**.
 
 Out of scope:
 
