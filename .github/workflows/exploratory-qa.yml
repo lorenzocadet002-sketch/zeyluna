@@ -71,8 +71,8 @@ jobs:
       - name: Build the preview stack
         timeout-minutes: 40
         run: |
-          docker build -f infra/compose/Dockerfile --build-arg GIT_SHA="$GITHUB_SHA" -t rakazo-server:preview .
-          docker build --build-arg SERVER_IMAGE=rakazo-server:preview -t rakazo-preview infra/preview
+          docker build -f infra/compose/Dockerfile --build-arg GIT_SHA="$GITHUB_SHA" -t zeyluna-server:preview .
+          docker build --build-arg SERVER_IMAGE=zeyluna-server:preview -t zeyluna-preview infra/preview
       - name: Start the preview stack
         timeout-minutes: 5
         run: |
