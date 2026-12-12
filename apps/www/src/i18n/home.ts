@@ -951,7 +951,7 @@ const TESTIMONIALS: HomeCopy["testimonials"]["items"] = [
 
 const HOME_COPY: Record<Locale, HomeCopy> = {
   pl: {
-    title: "Zeyluna | Otwarta alternatywa dla Grok Bot",
+    title: "Zeyluna AI | Otwarta alternatywa dla Grok Bot",
     description:
       "Zeyluna to otwarta alternatywa dla Grok Bot. Daj każdemu botowi AI zadanie. Pracuje na własnym komputerze, pamięta, czego się nauczył, i działa na wybranym przez Ciebie modelu.",
     ogImageAlt: "Zeyluna. Twój zespół AI na Twoim komputerze, z Twoimi kluczami i modelem.",
@@ -1136,7 +1136,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   en: {
-    title: "Zeyluna | Open-source AI agents",
+    title: "Zeyluna AI | Open-source AI agents",
     description: SITE_DESCRIPTION,
     ogImageAlt:
       "Zeyluna. A team of AI agents under your direction. Your keys, your model, your machine.",
@@ -1318,7 +1318,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   de: {
-    title: "Zeyluna | Open-Source-Alternative zu Grok Bot",
+    title: "Zeyluna AI | Open-Source-Alternative zu Grok Bot",
     description:
       "Zeyluna ist die Open-Source-Alternative zu Grok Bot. Gib jedem KI-Bot eine Aufgabe. Er arbeitet auf seinem eigenen Computer, merkt sich, was er lernt, und läuft mit dem Modell deiner Wahl.",
     ogImageAlt:
@@ -1504,7 +1504,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   ko: {
-    title: "Zeyluna | 오픈소스 Grok Bot 대안",
+    title: "Zeyluna AI | 오픈소스 Grok Bot 대안",
     description:
       "Zeyluna는 오픈소스 Grok Bot 대안입니다. AI 봇마다 일을 맡기세요. 봇은 자기 컴퓨터에서 일하고, 배운 것을 기억하며, 원하는 모델로 실행됩니다.",
     ogImageAlt: "Zeyluna. 진짜로 내 것인 AI 팀원. 키, 모델, 머신, 모두 당신 것.",
@@ -1689,7 +1689,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   zh: {
-    title: "Zeyluna | 开源 Grok Bot 替代品",
+    title: "Zeyluna AI | 开源 Grok Bot 替代品",
     description:
       "Zeyluna 是开源的 Grok Bot 替代品。给每个 AI Bot 分配一份工作。它在自己的电脑上干活，记住学到的东西，模型由你选。",
     ogImageAlt: "Zeyluna：真正属于你的 AI 队友。密钥、模型、机器，都归你所有。",
@@ -1864,7 +1864,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   ja: {
-    title: "Zeyluna | オープンソースの Grok Bot 代替ツール",
+    title: "Zeyluna AI | オープンソースの Grok Bot 代替ツール",
     description:
       "Zeyluna はオープンソースの Grok Bot 代替ツールです。AI ボットごとに仕事を任せましょう。ボットは自分のコンピューターで作業し、学んだことを覚え、好きなモデルで動きます。",
     ogImageAlt:
@@ -2050,7 +2050,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   es: {
-    title: "Zeyluna | Alternativa de código abierto a Grok Bot",
+    title: "Zeyluna AI | Alternativa de código abierto a Grok Bot",
     description:
       "Zeyluna es la alternativa de código abierto a Grok Bot. Dale un trabajo a cada bot de IA. Trabaja en su propio ordenador, recuerda lo que aprende y usa el modelo que elijas.",
     ogImageAlt:
@@ -2236,7 +2236,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   fr: {
-    title: "Zeyluna | Des agents IA open source",
+    title: "Zeyluna AI | Des agents IA open source",
     description:
       "Zeyluna réunit une équipe d’agents IA open source. Attribuez une mission à chaque agent : il travaille sur son propre ordinateur, conserve ce qu’il apprend et fonctionne avec le modèle de votre choix.",
     ogImageAlt:
@@ -2423,7 +2423,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   "pt-br": {
-    title: "Zeyluna | Alternativa de código aberto ao Grok Bot",
+    title: "Zeyluna AI | Alternativa de código aberto ao Grok Bot",
     description:
       "Zeyluna é a alternativa de código aberto ao Grok Bot. Dê um trabalho a cada bot de IA. Ele trabalha no próprio computador, lembra do que aprende e roda com o modelo que você escolher.",
     ogImageAlt:
@@ -2609,7 +2609,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   nl: {
-    title: "Zeyluna | Open source alternatief voor Grok Bot",
+    title: "Zeyluna AI | Open source alternatief voor Grok Bot",
     description:
       "Zeyluna is het open source alternatief voor Grok Bot. Geef elke AI-bot een taak. Hij werkt op zijn eigen computer, onthoudt wat hij leert en draait op het model dat jij kiest.",
     ogImageAlt:
@@ -2795,7 +2795,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   ru: {
-    title: "Zeyluna | Альтернатива Grok Bot с открытым исходным кодом",
+    title: "Zeyluna AI | Альтернатива Grok Bot с открытым исходным кодом",
     description:
       "Zeyluna: альтернатива Grok Bot с открытым исходным кодом. Дайте каждому ИИ-боту работу. Он работает на своём компьютере, запоминает то, чему научился, и использует выбранную вами модель.",
     ogImageAlt:
@@ -2981,7 +2981,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   tr: {
-    title: "Zeyluna | Açık kaynaklı Grok Bot alternatifi",
+    title: "Zeyluna AI | Açık kaynaklı Grok Bot alternatifi",
     description:
       "Zeyluna, açık kaynaklı Grok Bot alternatifidir. Her yapay zekâ botuna bir iş verin. Kendi bilgisayarında çalışır, öğrendiklerini hatırlar ve seçtiğiniz modeli kullanır.",
     ogImageAlt:
@@ -3168,7 +3168,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   he: {
-    title: "Zeyluna | חלופת קוד פתוח ל-Grok Bot",
+    title: "Zeyluna AI | חלופת קוד פתוח ל-Grok Bot",
     description:
       "Zeyluna היא חלופת קוד פתוח ל-Grok Bot. נותנים לכל בוט AI משימה. הוא עובד על מחשב משלו, זוכר מה שלמד ורץ על המודל שבחרת.",
     ogImageAlt: "Zeyluna. עמיתי AI ששייכים לך באמת. המפתחות שלך, המודל שלך, המכונה שלך.",
@@ -3350,7 +3350,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   hi: {
-    title: "Zeyluna | Grok Bot का ओपन सोर्स विकल्प",
+    title: "Zeyluna AI | Grok Bot का ओपन सोर्स विकल्प",
     description:
       "Zeyluna, Grok Bot का ओपन सोर्स विकल्प है। हर AI बॉट को एक काम दें। वह अपने कंप्यूटर पर काम करता है, जो सीखता है उसे याद रखता है, और आपके चुने हुए मॉडल पर चलता है।",
     ogImageAlt: "Zeyluna. ऐसे AI साथी जो सच में आपके अपने हैं। आपकी कुंजियाँ, आपका मॉडल, आपकी मशीन।",
@@ -3532,7 +3532,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
   },
   "zh-tw": {
-    title: "Zeyluna | 開源 Grok Bot 替代方案",
+    title: "Zeyluna AI | 開源 Grok Bot 替代方案",
     description:
       "Zeyluna 是開源的 Grok Bot 替代方案。給每個 AI 機器人一份工作。它在自己的電腦上工作，記住學到的東西，並使用你選擇的模型。",
     ogImageAlt: "Zeyluna：真正屬於你的 AI 隊友。金鑰、模型、機器，全都屬於你。",
