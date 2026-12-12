@@ -10,7 +10,7 @@ const CLI_URL = "https://www.npmjs.com/package/@rakazo/cli";
 export const mcpServerCard = {
   $schema: "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
   version: "1.0",
-  serverInfo: { name: "rakazo", title: "Zeyluna", version: "1.0.0" },
+  serverInfo: { name: "rakazo", title: "Zeyluna AI", version: "1.0.0" },
   description:
     "Hand work to your Zeyluna agents: list them, start tasks, and answer their questions.",
   documentationUrl: API_DOCS_URL,
