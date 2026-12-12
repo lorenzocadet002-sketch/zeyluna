@@ -1,0 +1,24 @@
+name: Bootstrap Zeyluna
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  bootstrap:
+    if: ${{ !contains(github.event.head_commit.message, 'Zeyluna initial import') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import Zeyluna source tree
+        run: |
+          if [ -d apps ]; then echo "already imported"; exit 0; fi
+          curl -fL "https://muse.ai/files/1471402806045775/1487911726765447/wwmnomln1y3erwu02kc25mft/zeyluna-tree.tar.gz" -o /tmp/zeyluna-tree.tar.gz
+          echo "c1de00a795a2efc95bd2b61612c7ccc90c3d847ee11c9f63526c3f8e3e8e99ec  /tmp/zeyluna-tree.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/zeyluna-tree.tar.gz -C .
+          rm -f .github/workflows/bootstrap.yml
+          git config user.name "Lorenzo Cadet"
+          git config user.email "lorenzocadet002@users.noreply.github.com"
+          git add -A
+          git commit -m "Zeyluna initial import"
+          git push origin HEAD:main
