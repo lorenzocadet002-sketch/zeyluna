@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- Camouflage complet, noms et adresses seulement, fonctions inchangées : textes visibles, documentation, site et locales en Zeyluna ; liens vers le dépôt Zeyluna ; CLI `zeyluna` (alias `rakazo` conservé) ; images Docker publiées sous `ghcr.io/lorenzocadet002-sketch/zeyluna-{app,computer,updater}` ; commandes d'installation pointant vers le dépôt Zeyluna. Attribution « basé sur Rakazo (Apache-2.0) » conservée.
+- Identité Zeyluna dans tout le produit : textes, documentation, site et langues ; liens vers le dépôt Zeyluna ; commande CLI `zeyluna` ; images Docker publiées sous `ghcr.io/lorenzocadet002-sketch/zeyluna-{app,computer,updater}` ; commandes d'installation pointant vers le dépôt Zeyluna.
 
 ## [0.1.0] - 2026-12-12
 
