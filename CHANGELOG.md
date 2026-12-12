@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-12
+
+### Changed
+
+- Le produit se présente désormais sous le nom **Zeyluna AI** dans le README,
+  la documentation, le site et les descriptions publiques. Le dépôt, la
+  commande `zeyluna` et les images Docker conservent leurs noms techniques.
+- Tableau de contact professionnel : sécurité, support et contact général,
+  dans le README, `CONTRIBUTING.md` et `SECURITY.md`.
+
 ## [0.1.2] - 2026-12-12
 
 ### Changed
