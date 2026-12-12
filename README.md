@@ -32,7 +32,7 @@ pas encore d'application Zeyluna sur l'App Store ni sur Google Play.
 
 ## Installation
 
-L'installation suit celle du projet d'origine. Installez l'application
+Installez l'application
 desktop ou la pile auto-hébergée Docker Compose décrite dans
 [`docs/self-host.md`](./docs/self-host.md), avec les fichiers de
 [`infra/compose/`](./infra/compose/).
@@ -57,10 +57,10 @@ modèles locaux. Merci au projet d'origine.
 
 ## État du projet
 
-Version de développement. Certains liens publics présents dans le code et la
-documentation pointent encore temporairement vers le projet d'origine, le
-temps que les canaux Zeyluna existent. Ils ne doivent pas être confondus avec
-des canaux officiels Zeyluna.
+Version de développement. L'installation complète et les appels réels aux
+fournisseurs n'ont pas encore été validés de bout en bout sur une machine
+utilisateur. Par prudence, n'exposez pas cette version sur Internet public
+et ne lui confiez pas de données sensibles.
 
 ## Sécurité
 
@@ -69,4 +69,5 @@ une clé API, un mot de passe, un jeton ou des données personnelles.
 
 ## Contact
 
-À venir.
+Questions et signalements : [issues du dépôt](https://github.com/lorenzocadet002-sketch/zeyluna/issues).
+Pour une vulnérabilité, voir [`SECURITY.md`](./SECURITY.md).
