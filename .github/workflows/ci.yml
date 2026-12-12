@@ -149,8 +149,6 @@ jobs:
       packages: write
       id-token: write
       attestations: write
-    secrets:
-      LEGACY_GHCR_TOKEN: ${{ secrets.LEGACY_GHCR_TOKEN }}
 
   publish-mobile-update:
     name: Publish compatible mobile update
@@ -242,7 +240,7 @@ jobs:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: |
           if [[ -z "$EXPO_TOKEN" ]]; then
-            echo "Add an EXPO_TOKEN repository secret with access to the inbox-zero/rakazo Expo project." >&2
+            echo "Add an EXPO_TOKEN repository secret with access to the Zeyluna Expo project." >&2
             exit 1
           fi
 
@@ -321,7 +319,6 @@ jobs:
       queue: max
     environment:
       name: production
-      url: https://app.rakazo.com
     permissions:
       contents: read
       id-token: write
@@ -362,10 +359,10 @@ jobs:
           test -n "$SSH_PRIVATE_KEY"
           test -n "$SSH_KNOWN_HOSTS"
           install -d -m 700 "$HOME/.ssh"
-          printf '%s\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/rakazo-production"
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/zeyluna-production"
           printf '%s\n' "$SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
-          chmod 600 "$HOME/.ssh/rakazo-production" "$HOME/.ssh/known_hosts"
-          ssh-keygen -y -f "$HOME/.ssh/rakazo-production" >/dev/null
+          chmod 600 "$HOME/.ssh/zeyluna-production" "$HOME/.ssh/known_hosts"
+          ssh-keygen -y -f "$HOME/.ssh/zeyluna-production" >/dev/null
 
       - name: Deploy successful main revision
         if: steps.head.outputs.current == 'true'
@@ -376,7 +373,7 @@ jobs:
           test -n "$SSH_HOST"
           test -n "$SSH_USER"
           ssh -F /dev/null \
-            -i "$HOME/.ssh/rakazo-production" \
+            -i "$HOME/.ssh/zeyluna-production" \
             -o BatchMode=yes \
             -o ConnectTimeout=15 \
             -o IdentitiesOnly=yes \
