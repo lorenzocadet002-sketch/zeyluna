@@ -1,4 +1,4 @@
-# Self-hosting Zeyluna
+# Self-hosting Zeyluna AI
 
 Run the API, worker, web app, database and bot computers on a machine you control.
 Other self-hosted AI agents are compared on the [self-hosted AI agent](https://github.com/lorenzocadet002-sketch/zeyluna) page.
