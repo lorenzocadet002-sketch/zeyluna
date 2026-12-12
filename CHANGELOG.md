@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-12
+
+### Changed
+
+- Textes publics harmonisés au niveau de la première version : README, modèles d'issues et documentation. Les contacts de sécurité et de support pointent vers les canaux Zeyluna du dépôt.
+
 ## [0.1.1] - 2026-12-12
 
 ### Changed
