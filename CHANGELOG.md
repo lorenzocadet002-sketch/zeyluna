@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-12
+
+### Fixed
+
+- Image Docker de l'application : les modules de données des pages et des
+  tableaux font désormais partie du dépôt et du contexte de construction,
+  ce qui permet la publication de l'image `zeyluna-app`.
+
 ## [0.1.3] - 2026-12-12
 
 ### Changed
