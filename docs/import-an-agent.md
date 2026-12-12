@@ -1,4 +1,4 @@
-# Import an OpenClaw, Hermes, Grok Bot, ChatGPT or Zeyluna agent
+# Import an OpenClaw, Hermes, Grok Bot, ChatGPT or Zeyluna AI agent
 
 Moving from OpenClaw, Hermes Agent, Grok Bot or another assistant such as ChatGPT or Claude? Zeyluna
 can turn it into a new bot, with its instructions, memory and skills, next to the bots you already
