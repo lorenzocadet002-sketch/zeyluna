@@ -1,3 +1,11 @@
+# ⚠️ Ancien dépôt obsolète — version de test
+
+**Version de test, non mise à jour, pre-release. Ne pas utiliser comme version courante.**
+
+Le nouveau dépôt consacré à Zeyluna AI est ici : https://github.com/lorenzocadet002-sketch/Zeyluna-AI-
+
+---
+
 <p align="center">
   <img src="./packages/ui-tokens/assets/zeyluna-logo.svg" alt="Zeyluna AI" width="180">
 </p>
